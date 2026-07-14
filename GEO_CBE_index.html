@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry CBE — Interactive Study Guide</title>
+<meta name="description" content="Find your weakest Geometry topic, then fix it. Seven topics, worked examples, and 44 practice questions with instant feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F9FB;
+  --grid:#DCE4EA;
+  --rule:#C3D0D9;
+  --ink:#16232E;
+  --graphite:#5E6E7A;
+  --indigo:#3D4EDB;
+  --indigo-soft:#EBEDFC;
+  --amber:#B8760A;
+  --amber-soft:#FBF1DE;
+  --green:#1F7A4C;
+  --green-soft:#E6F4EC;
+  --crimson:#B32E2E;
+  --crimson-soft:#FBEBEB;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --r:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body); color:var(--ink); background:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;
+  line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2.5px solid var(--indigo);outline-offset:2px;border-radius:2px}
+
+/* ---------- header ---------- */
+header{padding:44px 0 24px;border-bottom:1px solid var(--rule);background:rgba(247,249,251,.86)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--graphite)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5.6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:8px 0 10px}
+h1 em{font-style:normal;color:var(--indigo)}
+.lede{max-width:52ch;color:var(--graphite);font-size:15px}
+
+/* ---------- signature: mastery heptagon ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:center;padding:30px 0 34px}
+.mastery{position:relative}
+.mastery svg{width:100%;height:auto;display:block;overflow:visible}
+.poly-grid{fill:none;stroke:var(--rule);stroke-width:1}
+.poly-spoke{stroke:var(--rule);stroke-width:1}
+.poly-score{fill:rgba(61,78,219,.13);stroke:var(--indigo);stroke-width:2;stroke-linejoin:round;
+  transition:d .5s ease, points .5s ease}
+.vtx{fill:#fff;stroke:var(--indigo);stroke-width:2}
+.vtx.weak{stroke:var(--amber);fill:var(--amber)}
+.vlabel{font-family:var(--mono);font-size:9.5px;fill:var(--graphite);text-transform:uppercase;letter-spacing:.06em}
+.vlabel.weak{fill:var(--amber);font-weight:600}
+.verdict{margin-top:12px;font-size:13px;color:var(--graphite);min-height:40px}
+.verdict b{color:var(--ink)}
+.verdict .flag{color:var(--amber);font-weight:600}
+.hero-copy h2{font-family:var(--display);font-size:20px;letter-spacing:-.01em;margin-bottom:8px}
+.hero-copy p{font-size:14px;color:var(--graphite);margin-bottom:14px}
+.stat{display:flex;gap:22px;font-family:var(--mono);font-size:12px;color:var(--graphite);border-top:1px solid var(--rule);padding-top:12px}
+.stat b{display:block;font-size:21px;color:var(--ink);font-weight:600}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20;
+  background:var(--paper);margin-bottom:26px}
+.tab{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  background:none;border:none;border-bottom:2px solid transparent;color:var(--graphite);
+  padding:14px 16px;cursor:pointer}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--indigo);border-bottom-color:var(--indigo)}
+.panel[hidden]{display:none}
+main{padding-bottom:70px}
+
+/* ---------- topic cards ---------- */
+.topic{background:#fff;border:1px solid var(--rule);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+.topic-head{width:100%;display:flex;align-items:center;gap:14px;padding:15px 16px;background:none;
+  border:none;cursor:pointer;text-align:left;font-family:var(--body)}
+.topic-head:hover{background:var(--indigo-soft)}
+.tnum{font-family:var(--mono);font-size:11px;color:var(--graphite);border:1px solid var(--rule);
+  border-radius:50%;width:26px;height:26px;display:grid;place-items:center;flex:none}
+.tname{font-family:var(--display);font-weight:500;font-size:16px;flex:1;letter-spacing:-.01em}
+.tscore{font-family:var(--mono);font-size:11px;color:var(--graphite);flex:none}
+.tscore.weak{color:var(--amber);font-weight:600}
+.chev{flex:none;color:var(--graphite);transition:transform .2s}
+.topic[open-state="1"] .chev{transform:rotate(90deg)}
+.topic-body{padding:0 16px 18px;border-top:1px solid var(--grid)}
+.topic-body[hidden]{display:none}
+.kidea{background:var(--indigo-soft);border-left:2px solid var(--indigo);padding:10px 12px;
+  margin:16px 0;font-size:14px}
+.topic-body h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--graphite);margin:18px 0 8px}
+.topic-body p{font-size:14px;margin-bottom:8px}
+.fx{font-family:var(--mono);font-size:13px;background:var(--paper);border:1px solid var(--grid);
+  border-radius:var(--r);padding:9px 11px;margin-bottom:6px;display:block;overflow-x:auto;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:6px}
+th,td{border:1px solid var(--grid);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--paper);font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--graphite);font-weight:400}
+td.m{font-family:var(--mono)}
+.box{border-radius:var(--r);padding:11px 13px;font-size:13.5px;margin-top:10px}
+.box .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  display:block;margin-bottom:5px;font-weight:600}
+.ex{background:var(--green-soft);border:1px solid #BFE0CD}.ex .lbl{color:var(--green)}
+.wo{background:var(--crimson-soft);border:1px solid #EFC9C9}.wo .lbl{color:var(--crimson)}
+.dia{margin:14px 0;text-align:center}
+.dia svg{max-width:100%;height:auto}
+.dia figcaption{font-family:var(--mono);font-size:10.5px;color:var(--graphite);margin-top:5px}
+.dl{stroke:var(--ink);stroke-width:1.6;fill:none}
+.da{stroke:var(--indigo);stroke-width:1.8;fill:none}
+.dr{stroke:var(--crimson);stroke-width:1.6;fill:none}
+.dt{font-family:var(--mono);font-size:11px;fill:var(--ink)}
+.dt.a{fill:var(--indigo)}.dt.r{fill:var(--crimson)}
+
+/* ---------- practice ---------- */
+.ptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.chip{font-family:var(--mono);font-size:11px;padding:6px 10px;border:1px solid var(--rule);
+  background:#fff;border-radius:100px;cursor:pointer;color:var(--graphite)}
+.chip:hover{border-color:var(--indigo);color:var(--indigo)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.q{background:#fff;border:1px solid var(--rule);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.q.done{border-left:3px solid var(--green)}
+.q.miss{border-left:3px solid var(--crimson)}
+.qtop{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px}
+.qtag{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--graphite);flex:none}
+.qtext{font-size:14.5px;margin-bottom:12px}
+.qtext .fx{display:inline-block;white-space:normal;padding:2px 6px;margin:2px 0}
+.opts{display:grid;gap:7px;margin-bottom:10px}
+.opt{display:flex;gap:9px;align-items:flex-start;text-align:left;width:100%;padding:9px 11px;
+  border:1px solid var(--rule);background:#fff;border-radius:var(--r);cursor:pointer;
+  font-family:var(--body);font-size:14px;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--indigo);background:var(--indigo-soft)}
+.opt:disabled{cursor:default}
+.opt .k{font-family:var(--mono);font-size:11px;color:var(--graphite);flex:none;padding-top:2px}
+.opt.right{background:var(--green-soft);border-color:var(--green)}
+.opt.right .k{color:var(--green)}
+.opt.wrong{background:var(--crimson-soft);border-color:var(--crimson)}
+.opt.wrong .k{color:var(--crimson)}
+.entry{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.entry input{font-family:var(--mono);font-size:14px;padding:9px 11px;border:1px solid var(--rule);
+  border-radius:var(--r);background:#fff;color:var(--ink);flex:1;min-width:150px}
+.btn{font-family:var(--mono);font-size:12px;letter-spacing:.05em;padding:9px 15px;border-radius:var(--r);
+  border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn:hover{background:var(--indigo);border-color:var(--indigo)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.ghost:hover{background:var(--indigo-soft);color:var(--indigo)}
+.fb{font-size:13.5px;border-radius:var(--r);padding:10px 12px;margin-top:2px}
+.fb[hidden]{display:none}
+.fb.ok{background:var(--green-soft);border:1px solid #BFE0CD}
+.fb.no{background:var(--crimson-soft);border:1px solid #EFC9C9}
+.fb .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  font-weight:600;display:block;margin-bottom:4px}
+.fb.ok .lbl{color:var(--green)}.fb.no .lbl{color:var(--crimson)}
+.fb code{font-family:var(--mono);font-size:12.5px}
+
+/* ---------- flashcards ---------- */
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:var(--r);padding:15px;min-height:104px;
+  cursor:pointer;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.card:hover{border-color:var(--indigo)}
+.card .front{font-size:14px;font-weight:600}
+.card .back{font-family:var(--mono);font-size:13px;color:var(--indigo);margin-top:8px;line-height:1.45}
+.card .back[hidden]{display:none}
+.card .hint{font-family:var(--mono);font-size:10px;color:var(--graphite);margin-top:8px;letter-spacing:.06em}
+.card .hint[hidden]{display:none}
+
+.note{font-size:13px;color:var(--graphite);margin-bottom:16px;max-width:60ch}
+footer{border-top:1px solid var(--rule);padding:22px 0 40px;font-size:12px;color:var(--graphite);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono)}
+footer button{font-family:var(--mono);font-size:12px;background:none;border:none;color:var(--graphite);
+  cursor:pointer;text-decoration:underline;padding:0}
+footer button:hover{color:var(--crimson)}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;gap:22px}
+  .mastery{max-width:290px;margin:0 auto;order:-1}
+  .tabs{overflow-x:auto}
+  header{padding-top:30px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">Credit by Exam · Geometry</span>
+    <h1>Find the weak vertex.<br><em>Then fix it.</em></h1>
+    <p class="lede">Seven topics. Answer the practice questions and the heptagon below bends toward whatever you don't know yet. That dent is your study plan.</p>
+
+    <div class="hero">
+      <div class="hero-copy">
+        <h2>How this works</h2>
+        <p>Each of the seven vertices is a topic on the exam. A vertex pulls <em>in</em> toward the center when you miss questions in that topic and pushes <em>out</em> when you get them right. A lopsided shape tells you exactly where to spend your next study block — no guessing about which areas were weak.</p>
+        <p>Start in <b>Practice</b> if you want the diagnosis fast. Start in <b>Learn</b> if you'd rather review methods first. Your progress saves in this browser.</p>
+        <div class="stat">
+          <div><b id="s-ans">0</b>answered</div>
+          <div><b id="s-cor">0</b>correct</div>
+          <div><b id="s-pct">—</b>score</div>
+        </div>
+      </div>
+      <div class="mastery">
+        <svg id="hept" viewBox="0 0 260 260" role="img" aria-labelledby="heptTitle">
+          <title id="heptTitle">Mastery heptagon: one vertex per topic, showing strength in each</title>
+          <g id="hept-rings"></g>
+          <g id="hept-spokes"></g>
+          <polygon id="hept-score" class="poly-score" points=""></polygon>
+          <g id="hept-vtx"></g>
+          <g id="hept-lbl"></g>
+        </svg>
+        <p class="verdict" id="verdict">Answer a few questions and the shape will start to tell you something.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="tabs wrap" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-panel="learn">Learn</button>
+  <button class="tab" role="tab" aria-selected="false" data-panel="practice">Practice</button>
+  <button class="tab" role="tab" aria-selected="false" data-panel="formulas">Formulas</button>
+</div>
+
+<main class="wrap">
+  <section class="panel" id="p-learn" role="tabpanel">
+    <p class="note">Seven topics, in the order they appear on the practice test. Each gives the core idea, what you must memorize, one worked example, and the mistake that most often costs points.</p>
+    <div id="topics"></div>
+  </section>
+
+  <section class="panel" id="p-practice" role="tabpanel" hidden>
+    <p class="note">44 questions. Answer honestly and without notes the first time through — a wrong answer here is worth more than a right one, because it's what moves the heptagon.</p>
+    <div class="ptools" id="filters"></div>
+    <div id="questions"></div>
+  </section>
+
+  <section class="panel" id="p-formulas" role="tabpanel" hidden>
+    <p class="note">A CBE usually gives you no formula sheet. Tap a card to check yourself.</p>
+    <div class="deck" id="deck"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Geometry CBE study guide · progress saved in this browser</span>
+  <button id="reset">Reset all progress</button>
+</footer>
+
+<script>
+/* ============ DATA ============ */
+const TOPICS = [
+  { id:0, short:"Proofs", name:"Logic &amp; Two-Column Proofs",
+    key:"A conditional says &ldquo;if p, then q.&rdquo; You rearrange it three ways, and you prove claims with an ordered chain of statements, each backed by a reason.",
+    html:`
+      <h4>Related conditionals</h4>
+      <p>Original: &ldquo;If a figure is a square, then it is a rectangle.&rdquo;</p>
+      <table><tr><th>Form</th><th>How to build it</th><th>Truth</th></tr>
+      <tr><td>Original</td><td class="m">if p then q</td><td>True</td></tr>
+      <tr><td>Converse</td><td class="m">swap: if q then p</td><td>False</td></tr>
+      <tr><td>Inverse</td><td class="m">negate: if not p, not q</td><td>False</td></tr>
+      <tr><td>Contrapositive</td><td class="m">swap + negate: if not q, not p</td><td>True</td></tr></table>
+      <p>A statement and its <b>contrapositive</b> always share the same truth value. The converse and inverse share each other's.</p>
+      <h4>Triangle congruence</h4>
+      <p>Valid: <b>SSS, SAS, ASA, AAS, HL</b> (HL for right triangles only). <b>Not valid: SSA and AAA.</b></p>
+      <p>Common reasons: Given · Definition of midpoint · Reflexive Property · Vertical angles are congruent · Alternate interior angles.</p>
+      <div class="box ex"><span class="lbl">Worked example</span>
+        Given AB &cong; CB and D is the midpoint of AC, prove &#8710;ABD &cong; &#8710;CBD.<br>
+        1. AB &cong; CB — <i>Given</i> · 2. D is midpoint — <i>Given</i> · 3. AD &cong; CD — <i>Def. of midpoint</i> ·
+        4. BD &cong; BD — <i>Reflexive</i> · 5. &#8710;ABD &cong; &#8710;CBD — <b>SSS</b></div>
+      <div class="box wo"><span class="lbl">Watch out</span>
+        SSA and AAA never prove congruence. The reflexive step (the shared side) is easy to forget but usually required.</div>`},
+
+  { id:1, short:"Trig", name:"Right-Triangle Trigonometry",
+    key:"Sides and angles in a right triangle are linked by the Pythagorean theorem, two special-triangle ratios, and the three trig functions.",
+    html:`
+      <p><span class="fx">a² + b² = c²</span>Memorize the triples <b>3-4-5, 5-12-13, 8-15-17, 7-24-25</b> and their multiples.</p>
+      <figure class="dia">
+        <svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+          <path class="dl" d="M30 130 L30 40 L130 130 Z"/><path class="dl" d="M30 118 h12 v12"/>
+          <text class="dt" x="12" y="90">x</text><text class="dt" x="72" y="146">x</text>
+          <text class="dt a" x="90" y="78">x&#8730;2</text>
+          <text class="dt" x="98" y="124">45°</text><text class="dt" x="34" y="58">45°</text>
+          <path class="dl" d="M250 130 L250 30 L330 130 Z"/><path class="dl" d="M250 118 h12 v12"/>
+          <text class="dt" x="228" y="90">x&#8730;3</text><text class="dt" x="282" y="146">x</text>
+          <text class="dt a" x="300" y="72">2x</text>
+          <text class="dt" x="254" y="48">30°</text><text class="dt" x="298" y="124">60°</text>
+        </svg>
+        <figcaption>45-45-90 · 30-60-90 — x is the side opposite 30°</figcaption>
+      </figure>
+      <h4>SOH-CAH-TOA</h4>
+      <span class="fx">sin θ = opposite / hypotenuse</span>
+      <span class="fx">cos θ = adjacent / hypotenuse</span>
+      <span class="fx">tan θ = opposite / adjacent</span>
+      <p>To find a <b>side</b>, pick the ratio containing your known side and the unknown. To find an <b>angle</b>, use the inverse: θ = tan⁻¹(opp/adj).</p>
+      <div class="box ex"><span class="lbl">Worked example</span>
+        A right triangle has a 32° angle and hypotenuse 20. Find the side opposite 32°.<br>
+        sin 32° = opp / 20 &rarr; opp = 20 · sin 32° &asymp; <b>10.6</b></div>
+      <div class="box wo"><span class="lbl">Watch out</span>
+        "Opposite" and "adjacent" flip depending on which angle you use — re-label them every problem. Keep the calculator in <b>degree mode</b>.</div>`},
+
+  { id:2, short:"Circles", name:"Circles",
+    key:"Angles, arcs, and segments in a circle follow fixed relationships, and the circle equation comes straight from the distance formula.",
+    html:`
+      <figure class="dia">
+        <svg viewBox="0 0 260 170" xmlns="http://www.w3.org/2000/svg">
+          <circle class="dl" cx="130" cy="85" r="66"/>
+          <circle cx="130" cy="85" r="2.5" fill="#16232E"/>
+          <path class="dr" d="M130 85 L172 34 M130 85 L172 136"/>
+          <path class="da" d="M64 85 L172 34 M64 85 L172 136"/>
+          <text class="dt r" x="136" y="80">central = arc</text>
+          <text class="dt a" x="58" y="72">inscribed</text>
+          <text class="dt a" x="58" y="104">= ½ arc</text>
+        </svg>
+        <figcaption>An inscribed angle is half its intercepted arc</figcaption>
+      </figure>
+      <span class="fx">arc length = (θ/360)(2πr)</span>
+      <span class="fx">sector area = (θ/360)(πr²)</span>
+      <span class="fx">circle: (x − h)² + (y − k)² = r²   center (h, k)</span>
+      <p><b>Tangent ⊥ radius</b> at the point of tangency — so use Pythagoras to find a tangent length. <b>Two chords</b> crossing inside a circle: (part)(part) = (part)(part).</p>
+      <p>An angle inscribed in a semicircle is a <b>right angle</b>.</p>
+      <div class="box ex"><span class="lbl">Worked example</span>
+        Find the center and radius of x² + y² − 6x + 8y − 11 = 0.<br>
+        Complete the square: (x²−6x+9) + (y²+8y+16) = 11 + 9 + 16<br>
+        (x−3)² + (y+4)² = 36 &rarr; <b>center (3, −4), radius 6</b></div>
+      <div class="box wo"><span class="lbl">Watch out</span>
+        The inscribed angle is <b>half</b> the arc — the most common circle error. Reading a center off (x−3)² + (y+4)², the signs <b>flip</b>: h = +3, k = −4.</div>`},
+
+  { id:3, short:"Coordinate", name:"Coordinate Geometry &amp; Proofs",
+    key:"Three formulas plus slope relationships cover most coordinate problems; a coordinate proof uses them to classify a figure.",
+    html:`
+      <span class="fx">distance = &#8730;((x₂−x₁)² + (y₂−y₁)²)</span>
+      <span class="fx">midpoint = ((x₁+x₂)/2, (y₁+y₂)/2)</span>
+      <span class="fx">slope = (y₂−y₁) / (x₂−x₁)</span>
+      <p><b>Parallel</b> lines have equal slopes. <b>Perpendicular</b> lines have negative-reciprocal slopes (product = −1).</p>
+      <h4>Partitioning a segment</h4>
+      <p>To split A&rarr;B in the ratio <b>m:n</b>, travel <b>m/(m+n)</b> of the way:</p>
+      <span class="fx">P = (x₁ + (m/(m+n))(x₂−x₁),  y₁ + (m/(m+n))(y₂−y₁))</span>
+      <h4>What to prove</h4>
+      <table><tr><th>Figure</th><th>Show that…</th></tr>
+      <tr><td>Parallelogram</td><td>both pairs of opposite sides are parallel (or equal)</td></tr>
+      <tr><td>Rectangle</td><td>parallelogram + adjacent sides perpendicular</td></tr>
+      <tr><td>Rhombus</td><td>all four sides equal</td></tr>
+      <tr><td>Square</td><td>both of the above</td></tr></table>
+      <div class="box ex"><span class="lbl">Worked example</span>
+        Partition A(2, 3) to B(12, 8) in the ratio 2:3. Fraction = 2/(2+3) = 2/5.<br>
+        x = 2 + (2/5)(10) = 6 · y = 3 + (2/5)(5) = 5 &rarr; <b>(6, 5)</b></div>
+      <div class="box wo"><span class="lbl">Watch out</span>
+        A ratio of 2:3 means <b>2/5</b> of the way, not 2/3. Perpendicular slopes are negative <b>reciprocals</b> (3 and −1/3), not just opposite signs.</div>`},
+
+  { id:4, short:"Similarity", name:"Similarity &amp; Geometric Mean",
+    key:"Similar figures have proportional sides. The altitude to the hypotenuse creates similar triangles, which gives the geometric-mean rules.",
+    html:`
+      <p>With scale factor <b>k</b>: sides ×k, perimeter ×k, <b>area ×k²</b>, <b>volume ×k³</b>.</p>
+      <p><b>Side-splitter:</b> a line parallel to one side of a triangle divides the other two sides proportionally.</p>
+      <figure class="dia">
+        <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+          <path class="dl" d="M25 105 L150 25 L275 105 Z"/>
+          <path class="da" d="M150 25 L150 105" stroke-dasharray="5 4"/>
+          <path class="dl" d="M150 38 h-12 v-13" transform="translate(0,0)"/>
+          <text class="dt" x="16" y="120">A</text><text class="dt" x="278" y="120">B</text>
+          <text class="dt" x="145" y="18">C</text><text class="dt" x="146" y="122">D</text>
+          <text class="dt r" x="82" y="122">p</text><text class="dt r" x="212" y="122">q</text>
+          <text class="dt a" x="156" y="72">h</text>
+        </svg>
+        <figcaption>Altitude h drops to hypotenuse AB, splitting it into p and q</figcaption>
+      </figure>
+      <span class="fx">altitude:  h = &#8730;(p · q)</span>
+      <span class="fx">leg = &#8730;(adjacent piece · whole hypotenuse)</span>
+      <p>Each leg is the geometric mean of the segment beside it and the full hypotenuse.</p>
+      <div class="box ex"><span class="lbl">Worked example</span>
+        Hypotenuse pieces p = 4 and q = 9, so the hypotenuse is 13.<br>
+        Altitude = &#8730;(4·9) = <b>6</b> · Leg by the 4-piece = &#8730;(4·13) = &#8730;52 = <b>2&#8730;13</b> &asymp; 7.2</div>
+      <div class="box wo"><span class="lbl">Watch out</span>
+        Area scales by <b>k²</b> and volume by <b>k³</b> — not by k. Keep corresponding parts in matching positions when you set up a proportion.</div>`},
+
+  { id:5, short:"Volume", name:"Area, Volume &amp; Changing Dimensions",
+    key:"Break composite shapes into simple pieces, know the solid formulas cold, and understand how measures scale when dimensions change.",
+    html:`
+      <table><tr><th>Solid</th><th>Volume</th><th>Surface area</th></tr>
+      <tr><td>Prism</td><td class="m">B · h</td><td class="m">2B + (perimeter)h</td></tr>
+      <tr><td>Cylinder</td><td class="m">πr²h</td><td class="m">2πr² + 2πrh</td></tr>
+      <tr><td>Pyramid</td><td class="m">⅓ B · h</td><td class="m">base + faces</td></tr>
+      <tr><td>Cone</td><td class="m">⅓ πr²h</td><td class="m">πr² + πr(slant)</td></tr>
+      <tr><td>Sphere</td><td class="m">4/3 πr³</td><td class="m">4πr²</td></tr></table>
+      <p>B is the area of the base.</p>
+      <h4>The scaling rule</h4>
+      <p>Multiply every linear dimension by k &rarr; <b>area ×k²</b>, <b>volume ×k³</b>.</p>
+      <div class="box ex"><span class="lbl">Worked example</span>
+        Composite: a 10×6 rectangle with a triangle of height 4 on top.<br>
+        60 + ½(10)(4) = 60 + 20 = <b>80 square units</b><br><br>
+        Triple every edge of a cube &rarr; volume ×<b>27</b> (3³), surface area ×<b>9</b> (3²).</div>
+      <div class="box wo"><span class="lbl">Watch out</span>
+        Cones and pyramids carry the <b>⅓</b>. Tripling all dimensions multiplies volume by <b>27</b>, not by 3.</div>`},
+
+  { id:6, short:"Transforms", name:"Transformations",
+    key:"Translations, reflections, and rotations preserve size (rigid motions). Dilations resize. Each has a coordinate rule worth memorizing.",
+    html:`
+      <table><tr><th>Transformation</th><th>Rule</th></tr>
+      <tr><td>Translate by (a, b)</td><td class="m">(x, y) &rarr; (x+a, y+b)</td></tr>
+      <tr><td>Reflect over x-axis</td><td class="m">(x, y) &rarr; (x, −y)</td></tr>
+      <tr><td>Reflect over y-axis</td><td class="m">(x, y) &rarr; (−x, y)</td></tr>
+      <tr><td>Reflect over y = x</td><td class="m">(x, y) &rarr; (y, x)</td></tr>
+      <tr><td>Rotate 90° CCW</td><td class="m">(x, y) &rarr; (−y, x)</td></tr>
+      <tr><td>Rotate 180°</td><td class="m">(x, y) &rarr; (−x, −y)</td></tr>
+      <tr><td>Rotate 270° CCW</td><td class="m">(x, y) &rarr; (y, −x)</td></tr>
+      <tr><td>Dilate by k</td><td class="m">(x, y) &rarr; (kx, ky)</td></tr></table>
+      <p><b>Rigid motions:</b> translation, reflection, rotation. A <b>dilation</b> is not rigid (unless k = 1). Under a dilation by k: perimeter ×k, area ×k².</p>
+      <div class="box ex"><span class="lbl">Worked example</span>
+        Rotate (4, 2) by 90° counterclockwise about the origin.<br>
+        (x, y) &rarr; (−y, x) &rarr; <b>(−2, 4)</b></div>
+      <div class="box wo"><span class="lbl">Watch out</span>
+        Check the rotation <b>direction</b> — counterclockwise is the positive default; clockwise reverses the rule. A dilation by k changes area by <b>k²</b>.</div>`}
+];
+
+/* type "mc" = multiple choice (a = index of correct), "num" = typed answer (accept = array of strings) */
+const QS = [
+ // 0 Proofs
+ {t:0,q:"What is the <b>converse</b> of “If a figure is a square, then it is a rectangle”?",type:"mc",
+  o:["If a figure is a rectangle, then it is a square.","If a figure is not a square, then it is not a rectangle.","If a figure is not a rectangle, then it is not a square.","If a figure is a square, then it is not a rectangle."],a:0,
+  e:"The converse swaps hypothesis and conclusion. It happens to be <b>false</b> here — a rectangle need not be a square."},
+ {t:0,q:"Which related conditional <b>always</b> has the same truth value as the original?",type:"mc",
+  o:["The converse","The inverse","The contrapositive","None of them"],a:2,
+  e:"A statement and its contrapositive are logically equivalent. The converse and inverse are equivalent to each other."},
+ {t:0,q:"Name the property: if AB = CD and CD = EF, then AB = EF.",type:"mc",
+  o:["Reflexive Property","Symmetric Property","Transitive Property","Substitution"],a:2,
+  e:"The Transitive Property chains two equalities together."},
+ {t:0,q:"Which criterion proves two triangles congruent from <b>two angles and the included side</b>?",type:"mc",
+  o:["SAS","ASA","AAS","SSS"],a:1,
+  e:"ASA — the side sits <i>between</i> the two angles. If the side were outside them, it would be AAS."},
+ {t:0,q:"Can <b>SSA</b> prove two triangles congruent?",type:"mc",
+  o:["Yes, always","Only for right triangles","No — it is the ambiguous case","Only if the angle is obtuse"],a:2,
+  e:"SSA can produce two different triangles, so it is not a valid criterion. (HL works for right triangles, but that is a separate rule.)"},
+ {t:0,q:"In the proof of &#8710;ABD &cong; &#8710;CBD, what is the reason for the step <b>BD &cong; BD</b>?",type:"mc",
+  o:["Given","Definition of midpoint","Reflexive Property","Vertical angles"],a:2,
+  e:"Any segment is congruent to itself — the Reflexive Property. This shared-side step is the one students most often leave out."},
+ {t:0,q:"Given AB &cong; CB, D is the midpoint of AC, and BD &cong; BD, which criterion finishes the proof?",type:"mc",
+  o:["SSS","SAS","ASA","HL"],a:0,
+  e:"Three pairs of congruent sides: AB &cong; CB, AD &cong; CD (definition of midpoint), BD &cong; BD. That is <b>SSS</b>."},
+
+ // 1 Trig
+ {t:1,q:"A right triangle has legs 9 and 12. Find the hypotenuse.",type:"num",accept:["15"],
+  e:"&#8730;(81 + 144) = &#8730;225 = <b>15</b>. It's a 3-4-5 triangle scaled by 3."},
+ {t:1,q:"In a 45-45-90 triangle each leg is 7. The hypotenuse is:",type:"mc",
+  o:["7","7&#8730;2","7&#8730;3","14"],a:1,
+  e:"In a 45-45-90, hypotenuse = leg · &#8730;2 = <b>7&#8730;2</b> &asymp; 9.9."},
+ {t:1,q:"In a 30-60-90 triangle the short leg (opposite 30°) is 5. Find the <b>hypotenuse</b>.",type:"num",accept:["10"],
+  e:"The sides are x : x&#8730;3 : 2x. Hypotenuse = 2x = <b>10</b>. (The long leg would be 5&#8730;3 &asymp; 8.7.)"},
+ {t:1,q:"A right triangle has legs 8 and 15 and hypotenuse 17, with θ opposite the leg of 8. What is <b>sin θ</b>?",type:"mc",
+  o:["8/15","15/17","8/17","17/8"],a:2,
+  e:"sin = opposite / hypotenuse = <b>8/17</b>. (cos θ = 15/17 and tan θ = 8/15.)"},
+ {t:1,q:"Which ratio finds a side when you know the <b>hypotenuse</b> and want the side <b>opposite</b> the angle?",type:"mc",
+  o:["sine","cosine","tangent","the Pythagorean theorem"],a:0,
+  e:"SOH: sin θ = opposite / hypotenuse. So opposite = hypotenuse · sin θ."},
+ {t:1,q:"A right triangle has a 32° angle and hypotenuse 20. Find the side opposite 32°, to the nearest tenth.",type:"num",accept:["10.6"],
+  e:"opp = 20 · sin 32° &asymp; 20(0.5299) = <b>10.6</b>."},
+ {t:1,q:"A 15-ft ladder leans at 65° to the ground. How high up the wall does it reach, to the nearest tenth?",type:"num",accept:["13.6"],
+  e:"The wall height is opposite the 65° angle: 15 · sin 65° &asymp; <b>13.6 ft</b>."},
+ {t:1,q:"The side opposite an acute angle is 7 and the adjacent side is 24. Find the angle to the nearest degree.",type:"num",accept:["16","16°"],
+  e:"θ = tan⁻¹(7/24) = tan⁻¹(0.2917) &asymp; <b>16°</b>. Use the <i>inverse</i> tangent because you want an angle."},
+
+ // 2 Circles
+ {t:2,q:"A central angle of 80° sits in a circle of radius 9. Find the exact arc length.",type:"mc",
+  o:["2π","4π","8π","18π"],a:1,
+  e:"(80/360)(2π·9) = (2/9)(18π) = <b>4π</b> &asymp; 12.6."},
+ {t:2,q:"An inscribed angle intercepts an arc of 110°. The angle measures:",type:"num",accept:["55","55°"],
+  e:"An inscribed angle is <b>half</b> its arc: ½(110°) = <b>55°</b>."},
+ {t:2,q:"A triangle is inscribed in a circle with one side as a diameter. The angle opposite that diameter is:",type:"mc",
+  o:["45°","60°","90°","180°"],a:2,
+  e:"An angle inscribed in a semicircle is a right angle — <b>90°</b> (Thales' Theorem)."},
+ {t:2,q:"Two chords cross inside a circle. One is split into 6 and 8; the other into 4 and x. Find x.",type:"num",accept:["12"],
+  e:"(part)(part) = (part)(part): 6·8 = 4·x &rarr; 48 = 4x &rarr; <b>x = 12</b>."},
+ {t:2,q:"PT is tangent to circle O at T. The radius is 5 and OP = 13. Find the tangent length PT.",type:"num",accept:["12"],
+  e:"A tangent is perpendicular to the radius, so &#8710;OTP is right: PT = &#8730;(13² − 5²) = &#8730;144 = <b>12</b>."},
+ {t:2,q:"Write the equation of the circle with center (−3, 4) and radius 6.",type:"mc",
+  o:["(x − 3)² + (y + 4)² = 6","(x + 3)² + (y − 4)² = 36","(x − 3)² + (y + 4)² = 36","(x + 3)² + (y − 4)² = 6"],a:1,
+  e:"(x − h)² + (y − k)² = r² with h = −3, k = 4, r = 6. The signs flip inside, and the radius is <b>squared</b>."},
+ {t:2,q:"Find the <b>center</b> of x² + y² − 6x + 8y − 11 = 0.",type:"mc",
+  o:["(3, −4)","(−3, 4)","(6, −8)","(−6, 8)"],a:0,
+  e:"Complete the square: (x−3)² + (y+4)² = 36. Center <b>(3, −4)</b>, radius 6. Note the signs flip."},
+ {t:2,q:"A tangent line meets a radius at the point of tangency at what angle?",type:"mc",
+  o:["45°","60°","90°","It varies"],a:2,
+  e:"A tangent is always <b>perpendicular</b> to the radius at the point of tangency — that's what lets you use Pythagoras."},
+
+ // 3 Coordinate
+ {t:3,q:"Find the distance between (2, −3) and (7, 9).",type:"num",accept:["13"],
+  e:"&#8730;(5² + 12²) = &#8730;169 = <b>13</b> — a 5-12-13 triangle."},
+ {t:3,q:"Find the midpoint of the segment from (−4, 6) to (10, −2).",type:"mc",
+  o:["(3, 2)","(6, 4)","(7, 2)","(3, 4)"],a:0,
+  e:"((−4+10)/2, (6+(−2))/2) = <b>(3, 2)</b>. Average the x's, average the y's."},
+ {t:3,q:"Find the slope of the line through (1, 5) and (4, −4).",type:"num",accept:["-3","−3"],
+  e:"(−4 − 5)/(4 − 1) = −9/3 = <b>−3</b>."},
+ {t:3,q:"Line 1 has slope 3. Line 2 has slope −1/3. The lines are:",type:"mc",
+  o:["parallel","perpendicular","the same line","neither"],a:1,
+  e:"The slopes are negative reciprocals and their product is −1, so the lines are <b>perpendicular</b>."},
+ {t:3,q:"A point partitions A&rarr;B in the ratio 2:3. What fraction of the way from A is it?",type:"mc",
+  o:["2/3","2/5","3/5","1/2"],a:1,
+  e:"m/(m+n) = 2/(2+3) = <b>2/5</b>. This is the single most common partition error."},
+ {t:3,q:"Find the point partitioning A(2, 3) to B(12, 8) in the ratio 2:3.",type:"mc",
+  o:["(6, 5)","(8, 6)","(7, 5.5)","(6, 6)"],a:0,
+  e:"x = 2 + (2/5)(10) = 6; y = 3 + (2/5)(5) = 5 &rarr; <b>(6, 5)</b>."},
+ {t:3,q:"For A(0,0), B(4,0), C(5,3), D(1,3): slope AB = 0, slope DC = 0, slope AD = 3, slope BC = 3. ABCD is a:",type:"mc",
+  o:["trapezoid","parallelogram","rectangle","rhombus"],a:1,
+  e:"Both pairs of opposite sides are parallel, so it is a <b>parallelogram</b>. It's not a rectangle — adjacent slopes 0 and 3 are not perpendicular."},
+
+ // 4 Similarity
+ {t:4,q:"Two similar triangles have corresponding sides 6 and 9. Another side of the smaller is 8. Find the matching side of the larger.",type:"num",accept:["12"],
+  e:"Scale factor = 9/6 = 3/2. Then 8 · 3/2 = <b>12</b>."},
+ {t:4,q:"The altitude to the hypotenuse splits it into 4 and 9. Find the <b>altitude</b>.",type:"num",accept:["6"],
+  e:"The altitude is the geometric mean of the two pieces: &#8730;(4·9) = &#8730;36 = <b>6</b>."},
+ {t:4,q:"Same figure (pieces 4 and 9, hypotenuse 13). Find the leg adjacent to the 4-piece.",type:"mc",
+  o:["&#8730;36 = 6","&#8730;52 = 2&#8730;13","&#8730;117 = 3&#8730;13","&#8730;13"],a:1,
+  e:"leg = &#8730;(adjacent piece · whole hypotenuse) = &#8730;(4 · 13) = &#8730;52 = <b>2&#8730;13</b> &asymp; 7.2."},
+ {t:4,q:"In a triangle, DE ∥ BC. AD = 6, DB = 4, AE = 9. Find EC.",type:"num",accept:["6"],
+  e:"Side-splitter: AD/DB = AE/EC &rarr; 6/4 = 9/x &rarr; 6x = 36 &rarr; <b>x = 6</b>."},
+ {t:4,q:"A 6-ft person casts a 4-ft shadow while a tree casts a 30-ft shadow. How tall is the tree?",type:"num",accept:["45"],
+  e:"6/4 = h/30 &rarr; h = 1.5 · 30 = <b>45 ft</b>."},
+ {t:4,q:"Two similar figures have a scale factor of 2:5. The ratio of their <b>areas</b> is:",type:"mc",
+  o:["2 : 5","4 : 25","8 : 125","&#8730;2 : &#8730;5"],a:1,
+  e:"Area scales by the <b>square</b> of the scale factor: (2/5)² = <b>4 : 25</b>."},
+
+ // 5 Volume
+ {t:5,q:"A 10×6 rectangle has a triangle of height 4 on top. Find the total area.",type:"num",accept:["80"],
+  e:"60 + ½(10)(4) = 60 + 20 = <b>80 square units</b>. Break composites into simple pieces."},
+ {t:5,q:"Find the volume of a cylinder with radius 3 and height 10.",type:"mc",
+  o:["30π","60π","90π","270π"],a:2,
+  e:"V = πr²h = π(9)(10) = <b>90π</b> &asymp; 282.7."},
+ {t:5,q:"Find the volume of a cone with radius 6 and height 8.",type:"mc",
+  o:["96π","288π","48π","144π"],a:0,
+  e:"V = ⅓πr²h = ⅓π(36)(8) = <b>96π</b> &asymp; 301.6. Don't drop the ⅓."},
+ {t:5,q:"Find the volume of a sphere with radius 3.",type:"mc",
+  o:["12π","27π","36π","108π"],a:2,
+  e:"V = 4/3 πr³ = 4/3 π(27) = <b>36π</b> &asymp; 113.1."},
+ {t:5,q:"Find the surface area of a rectangular prism 4 by 5 by 6.",type:"num",accept:["148"],
+  e:"SA = 2(lw + lh + wh) = 2(20 + 24 + 30) = 2(74) = <b>148 square units</b>."},
+ {t:5,q:"Every edge of a cube is <b>tripled</b>. The volume is multiplied by:",type:"num",accept:["27"],
+  e:"Volume scales by k³ = 3³ = <b>27</b>. (Surface area scales by 3² = 9.)"},
+ {t:5,q:"A cylinder's radius is doubled and its height is halved. The new volume is:",type:"mc",
+  o:["the same","doubled","halved","four times larger"],a:1,
+  e:"V = π(2r)²(h/2) = π(4r²)(h/2) = 2πr²h — exactly <b>double</b> the original."},
+
+ // 6 Transformations
+ {t:6,q:"Reflect (3, −5) over the <b>x-axis</b>.",type:"mc",
+  o:["(3, 5)","(−3, −5)","(−3, 5)","(−5, 3)"],a:0,
+  e:"Over the x-axis, the y-coordinate flips: (x, y) &rarr; (x, −y) &rarr; <b>(3, 5)</b>."},
+ {t:6,q:"Apply (x, y) &rarr; (x + 5, y − 3) to the point (−2, 4).",type:"mc",
+  o:["(3, 1)","(3, 7)","(−7, 7)","(7, 1)"],a:0,
+  e:"(−2 + 5, 4 − 3) = <b>(3, 1)</b>."},
+ {t:6,q:"Rotate (4, 2) by <b>90° counterclockwise</b> about the origin.",type:"mc",
+  o:["(2, −4)","(−2, 4)","(−4, −2)","(2, 4)"],a:1,
+  e:"The rule is (x, y) &rarr; (−y, x), so (4, 2) &rarr; <b>(−2, 4)</b>."},
+ {t:6,q:"Dilate (6, −9) by a scale factor of 1/3 about the origin.",type:"mc",
+  o:["(2, −3)","(18, −27)","(3, −6)","(2, 3)"],a:0,
+  e:"Multiply both coordinates by k: (6·⅓, −9·⅓) = <b>(2, −3)</b>."},
+ {t:6,q:"Which of these is <b>not</b> a rigid motion?",type:"mc",
+  o:["translation","reflection","rotation","dilation"],a:3,
+  e:"A <b>dilation</b> changes size (unless k = 1), so it does not preserve distance. The other three are rigid motions."},
+ {t:6,q:"A figure is dilated by a scale factor of 4. Its <b>area</b> is multiplied by:",type:"num",accept:["16"],
+  e:"Area scales by k² = 4² = <b>16</b>. (The perimeter would scale by just 4.)"}
+];
+
+const CARDS = [
+ ["Pythagorean theorem","a² + b² = c²"],
+ ["45-45-90 sides","x : x : x&#8730;2"],
+ ["30-60-90 sides","x : x&#8730;3 : 2x"],
+ ["sin θ","opposite / hypotenuse"],
+ ["cos θ","adjacent / hypotenuse"],
+ ["tan θ","opposite / adjacent"],
+ ["Arc length","(θ/360)(2πr)"],
+ ["Sector area","(θ/360)(πr²)"],
+ ["Inscribed angle","½ · intercepted arc"],
+ ["Equation of a circle","(x − h)² + (y − k)² = r²"],
+ ["Two chords intersecting","(part)(part) = (part)(part)"],
+ ["Distance formula","&#8730;((x₂−x₁)² + (y₂−y₁)²)"],
+ ["Midpoint formula","((x₁+x₂)/2, (y₁+y₂)/2)"],
+ ["Slope","(y₂−y₁)/(x₂−x₁)"],
+ ["Partition A→B in ratio m:n","go m/(m+n) of the way"],
+ ["Altitude to hypotenuse","h = &#8730;(p · q)"],
+ ["Leg (geometric mean)","&#8730;(adjacent piece · hypotenuse)"],
+ ["Cylinder volume","πr²h"],
+ ["Cone volume","⅓ πr²h"],
+ ["Sphere volume","4/3 πr³"],
+ ["Prism volume","B · h"],
+ ["Scale factor k","area ×k², volume ×k³"],
+ ["Rotate 90° CCW","(x, y) → (−y, x)"],
+ ["Rotate 180°","(x, y) → (−x, −y)"],
+ ["Rotate 270° CCW","(x, y) → (y, −x)"],
+ ["Reflect over y = x","(x, y) → (y, x)"],
+ ["Valid congruence criteria","SSS · SAS · ASA · AAS · HL"],
+ ["Invalid criteria","SSA and AAA"]
+];
+
+/* ============ STATE ============ */
+const KEY="geo-cbe-v1";
+let state = load();
+function load(){
+  try{ const r=localStorage.getItem(KEY); if(r) return JSON.parse(r); }catch(e){}
+  return {res:{}};   // res[questionIndex] = true|false
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+const perTopic = () => TOPICS.map((_,i)=>{
+  const idx = QS.map((q,j)=>[q,j]).filter(([q])=>q.t===i).map(([,j])=>j);
+  const done = idx.filter(j=>j in state.res);
+  const right = done.filter(j=>state.res[j]===true);
+  return {total:idx.length, done:done.length, right:right.length};
+});
+
+/* ============ HEPTAGON ============ */
+const CX=130, CY=132, R=82;
+function vertexAt(i, frac){
+  const ang = -Math.PI/2 + i*(2*Math.PI/7);
+  return [CX + Math.cos(ang)*R*frac, CY + Math.sin(ang)*R*frac];
+}
+function buildHept(){
+  const rings=document.getElementById("hept-rings"), spokes=document.getElementById("hept-spokes"),
+        lbl=document.getElementById("hept-lbl");
+  [0.34,0.67,1].forEach(f=>{
+    const p=TOPICS.map((_,i)=>vertexAt(i,f).map(n=>n.toFixed(1)).join(",")).join(" ");
+    const el=document.createElementNS("http://www.w3.org/2000/svg","polygon");
+    el.setAttribute("points",p); el.setAttribute("class","poly-grid"); rings.appendChild(el);
+  });
+  TOPICS.forEach((t,i)=>{
+    const [x,y]=vertexAt(i,1);
+    const ln=document.createElementNS("http://www.w3.org/2000/svg","line");
+    ln.setAttribute("x1",CX);ln.setAttribute("y1",CY);ln.setAttribute("x2",x);ln.setAttribute("y2",y);
+    ln.setAttribute("class","poly-spoke"); spokes.appendChild(ln);
+    const [lx,ly]=vertexAt(i,1.28);
+    const tx=document.createElementNS("http://www.w3.org/2000/svg","text");
+    tx.setAttribute("x",lx);tx.setAttribute("y",ly+3);tx.setAttribute("class","vlabel");
+    tx.setAttribute("text-anchor", lx<CX-6?"end":(lx>CX+6?"start":"middle"));
+    tx.textContent=t.short; tx.id="lbl"+i; lbl.appendChild(tx);
+  });
+}
+function drawHept(){
+  const st=perTopic();
+  const vg=document.getElementById("hept-vtx"); vg.innerHTML="";
+  const pts = st.map((s,i)=>{
+    // unanswered sits at a neutral 0.5; else fraction correct, floored so a dent is visible
+    const frac = s.done===0 ? 0.5 : Math.max(0.12, s.right/s.done);
+    return {frac, ...s, i};
+  });
+  const answered = pts.filter(p=>p.done>0);
+  const weakest = answered.length ? Math.min(...answered.map(p=>p.frac)) : null;
+  document.getElementById("hept-score").setAttribute("points",
+    pts.map(p=>vertexAt(p.i,p.frac).map(n=>n.toFixed(1)).join(",")).join(" "));
+  pts.forEach(p=>{
+    const [x,y]=vertexAt(p.i,p.frac);
+    const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",4);
+    const weak = p.done>0 && p.frac===weakest && p.frac<0.8 && answered.length>1;
+    c.setAttribute("class","vtx"+(weak?" weak":""));
+    vg.appendChild(c);
+    const l=document.getElementById("lbl"+p.i);
+    if(l) l.setAttribute("class","vlabel"+(weak?" weak":""));
+    const ts=document.getElementById("ts"+p.i);
+    if(ts){ ts.textContent = p.done? `${p.right}/${p.done}` : `${p.total} questions`;
+            ts.className = "tscore"+(weak?" weak":""); }
+  });
+  // stats
+  const done=Object.keys(state.res).length, right=Object.values(state.res).filter(Boolean).length;
+  document.getElementById("s-ans").textContent=done;
+  document.getElementById("s-cor").textContent=right;
+  document.getElementById("s-pct").textContent = done? Math.round(right/done*100)+"%" : "—";
+  // verdict
+  const v=document.getElementById("verdict");
+  if(done===0){ v.innerHTML="Answer a few questions and the shape will start to tell you something."; return; }
+  if(answered.length<2){ v.innerHTML="Keep going — the shape needs at least two topics before it can compare them."; return; }
+  const w = pts.filter(p=>p.done>0 && p.frac===weakest);
+  const untouched = pts.filter(p=>p.done===0).length;
+  if(weakest>=0.8){
+    v.innerHTML = untouched
+      ? `Strong across everything you've tried. <b>${untouched}</b> topic${untouched>1?"s":""} still untouched — finish those to be sure.`
+      : `<b>No weak vertex.</b> You're above 80% on all seven. Review the watch-outs and you're ready.`;
+  } else {
+    v.innerHTML = `Weakest so far: <span class="flag">${w.map(p=>TOPICS[p.i].name.replace(/&amp;/g,"&")).join(", ")}</span> — ${w[0].right}/${w[0].done} correct. <b>Study that topic next.</b>`;
+  }
+}
+
+/* ============ RENDER: topics ============ */
+function renderTopics(){
+  document.getElementById("topics").innerHTML = TOPICS.map(t=>`
+    <article class="topic" id="topic-${t.id}">
+      <button class="topic-head" aria-expanded="false" data-t="${t.id}">
+        <span class="tnum">${t.id+1}</span>
+        <span class="tname">${t.name}</span>
+        <span class="tscore" id="ts${t.id}"></span>
+        <svg class="chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+          <path d="M5 3 L9 7 L5 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <div class="topic-body" id="tb${t.id}" hidden>
+        <div class="kidea"><b>Key idea.</b> ${t.key}</div>
+        ${t.html}
+      </div>
+    </article>`).join("");
+  document.querySelectorAll(".topic-head").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const id=b.dataset.t, body=document.getElementById("tb"+id);
+      const open = !body.hidden;
+      body.hidden = open;
+      b.setAttribute("aria-expanded", String(!open));
+      b.closest(".topic").setAttribute("open-state", open?"0":"1");
+    });
+  });
+}
+
+/* ============ RENDER: practice ============ */
+let filter = -1;  // -1 = all
+function renderFilters(){
+  const f=document.getElementById("filters");
+  f.innerHTML = `<button class="chip" data-f="-1" aria-pressed="true">All topics</button>` +
+    TOPICS.map(t=>`<button class="chip" data-f="${t.id}" aria-pressed="false">${t.short}</button>`).join("");
+  f.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
+    filter=+c.dataset.f;
+    f.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed", String(+x.dataset.f===filter)));
+    renderQs();
+  }));
+}
+function norm(s){
+  return String(s).trim().toLowerCase()
+    .replace(/[−–—]/g,"-").replace(/\s+/g,"").replace(/°/g,"").replace(/units?$/,"").replace(/ft$/,"");
+}
+function renderQs(){
+  const host=document.getElementById("questions");
+  const list = QS.map((q,i)=>[q,i]).filter(([q])=> filter<0 || q.t===filter);
+  host.innerHTML = list.map(([q,i])=>{
+    const known = i in state.res, ok = state.res[i]===true;
+    const cls = known ? (ok?"q done":"q miss") : "q";
+    const pick = state.answers ? state.answers[i] : undefined;
+    const body = q.type==="mc"
+      ? `<div class="opts">${q.o.map((o,k)=>{
+            let c="opt";
+            if(known){
+              if(k===q.a) c+=" right";
+              else if(k===pick) c+=" wrong";
+            }
+            return `<button class="${c}" data-q="${i}" data-k="${k}" ${known?"disabled":""}>
+                      <span class="k">${"ABCD"[k]}</span><span>${o}</span></button>`;
+          }).join("")}</div>`
+      : `<div class="entry">
+           <input type="text" inputmode="text" placeholder="Your answer" data-in="${i}" ${known?"disabled":""}
+                  value="${known?(state.answers&&state.answers[i]||""):""}" aria-label="Answer">
+           <button class="btn" data-check="${i}" ${known?"disabled":""}>Check</button>
+         </div>`;
+    const fb = known ? `<div class="fb ${ok?"ok":"no"}">
+        <span class="lbl">${ok?"Correct":"Not quite"}</span>${q.e}</div>` : `<div class="fb" hidden></div>`;
+    return `<article class="${cls}" id="q${i}">
+      <div class="qtop"><span class="qtag">${String(i+1).padStart(2,"0")} · ${TOPICS[q.t].short}</span></div>
+      <div class="qtext">${q.q}</div>${body}${fb}</article>`;
+  }).join("");
+
+  host.querySelectorAll(".opt:not(:disabled)").forEach(b=>b.addEventListener("click",()=>{
+    const i=+b.dataset.q, k=+b.dataset.k;
+    state.answers = state.answers||{}; state.answers[i]=k;
+    grade(i, k===QS[i].a);
+  }));
+  host.querySelectorAll("[data-check]").forEach(b=>b.addEventListener("click",()=>{
+    const i=+b.dataset.check;
+    const inp=host.querySelector(`[data-in="${i}"]`);
+    if(!inp.value.trim()) { inp.focus(); return; }
+    state.answers = state.answers||{}; state.answers[i]=inp.value;
+    const good = QS[i].accept.some(a=>norm(a)===norm(inp.value));
+    grade(i, good);
+  }));
+  host.querySelectorAll("input[data-in]").forEach(inp=>inp.addEventListener("keydown",e=>{
+    if(e.key==="Enter") host.querySelector(`[data-check="${inp.dataset.in}"]`)?.click();
+  }));
+}
+function grade(i, correct){
+  state.res[i]=correct; save();
+  const card=document.getElementById("q"+i);
+  const scroll = card.getBoundingClientRect().top;
+  renderQs(); drawHept();
+  const again=document.getElementById("q"+i);
+  if(again){ window.scrollBy(0, again.getBoundingClientRect().top - scroll); }
+}
+
+/* ============ RENDER: flashcards ============ */
+function renderCards(){
+  document.getElementById("deck").innerHTML = CARDS.map((c,i)=>`
+    <button class="card" data-c="${i}">
+      <span class="front">${c[0]}</span>
+      <span class="back" hidden>${c[1]}</span>
+      <span class="hint">tap to reveal</span>
+    </button>`).join("");
+  document.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>{
+    const b=c.querySelector(".back"), h=c.querySelector(".hint");
+    b.hidden=!b.hidden; h.hidden=!b.hidden;
+  }));
+}
+
+/* ============ TABS ============ */
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===t)));
+  document.querySelectorAll(".panel").forEach(p=>p.hidden = p.id!=="p-"+t.dataset.panel);
+}));
+
+document.getElementById("reset").addEventListener("click",()=>{
+  if(!confirm("Clear every answer and reset the heptagon?")) return;
+  state={res:{},answers:{}}; save(); renderQs(); drawHept();
+});
+
+/* ============ INIT ============ */
+buildHept(); renderTopics(); renderFilters(); renderQs(); renderCards(); drawHept();
+</script>
+</body>
+</html>
