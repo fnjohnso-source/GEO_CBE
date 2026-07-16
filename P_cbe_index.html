@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry CBE — Segment 1 Proctored Exam</title>
+<meta name="description" content="A timed, proctored-style Segment 1 practice exam for the Geometry Credit by Exam. First-half topics, 60 minutes, scored at the end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --surface:#EEF0F3;
+  --panel:#FFFFFF;
+  --ink:#0E1726;
+  --slate:#5A6675;
+  --line:#DCE0E6;
+  --indigo:#2F49D8;
+  --indigo-soft:#EAECFB;
+  --amber:#B4770C;
+  --amber-soft:#FBF1DD;
+  --green:#177A48;
+  --green-soft:#E4F3EA;
+  --crimson:#BC2D2D;
+  --crimson-soft:#FAEAEA;
+  --bar:#101A2B;
+  --bar-line:#26344A;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --r:5px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--surface);line-height:1.55;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2.5px solid var(--indigo);outline-offset:2px;border-radius:3px}
+button{font-family:inherit}
+.mono{font-family:var(--mono)}
+
+/* ---------- proctor bar ---------- */
+.proctor{position:fixed;top:0;left:0;right:0;height:58px;background:var(--bar);color:#fff;z-index:60;
+  display:flex;align-items:center;gap:16px;padding:0 18px;border-bottom:1px solid var(--bar-line)}
+.proctor[hidden]{display:none}
+.p-title{font-family:var(--display);font-weight:500;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.p-pill{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--bar-line);color:#c3cde0;
+  padding:3px 7px;border-radius:100px;text-transform:uppercase}
+.p-spacer{flex:1}
+.timer{font-family:var(--mono);font-weight:600;font-size:22px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.timer.warn{color:#FFB454}.timer.crit{color:#FF6B6B;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.5}}
+.p-prog{font-family:var(--mono);font-size:12px;color:#9fb0c9;white-space:nowrap}
+.integrity{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;color:#9fb0c9}
+.dot{width:9px;height:9px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 3px rgba(47,191,113,.2)}
+.dot.flag{background:#FFB454;box-shadow:0 0 0 3px rgba(255,180,84,.25)}
+.p-btn{font-family:var(--mono);font-size:12px;letter-spacing:.03em;background:#fff;color:var(--ink);
+  border:none;padding:9px 14px;border-radius:var(--r);cursor:pointer;white-space:nowrap}
+.p-btn:hover{background:var(--indigo);color:#fff}
+
+/* ---------- generic layout ---------- */
+.stage{max-width:1060px;margin:0 auto;padding:22px 20px 80px}
+.stage.exam-pad{padding-top:78px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+
+/* ---------- check-in ---------- */
+.checkin{max-width:640px;margin:60px auto 0;padding:0 20px 60px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+.checkin h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,5vw,40px);line-height:1.06;
+  letter-spacing:-.02em;margin:10px 0 12px}
+.checkin h1 em{font-style:normal;color:var(--indigo)}
+.checkin .lede{color:var(--slate);font-size:15px;margin-bottom:26px;max-width:52ch}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:8px;
+  overflow:hidden;background:var(--panel);margin-bottom:22px}
+.fact{padding:15px 14px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:none}
+.fact b{font-family:var(--display);font-size:24px;display:block;line-height:1}
+.fact span{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+.rules{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:20px}
+.rules h3{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin-bottom:12px}
+.rules ul{list-style:none;display:grid;gap:9px}
+.rules li{font-size:14px;padding-left:24px;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border:1.5px solid var(--indigo);border-radius:2px}
+.disclaim{font-size:12.5px;color:var(--slate);background:var(--indigo-soft);border-radius:var(--r);padding:12px 14px;margin-bottom:22px}
+.ack{display:flex;gap:11px;align-items:flex-start;margin-bottom:20px;cursor:pointer;font-size:14px}
+.ack input{width:19px;height:19px;margin-top:2px;accent-color:var(--indigo);flex:none;cursor:pointer}
+.begin{font-family:var(--mono);font-size:14px;letter-spacing:.03em;background:var(--ink);color:#fff;border:none;
+  padding:14px 28px;border-radius:var(--r);cursor:pointer;width:100%}
+.begin:hover:not(:disabled){background:var(--indigo)}
+.begin:disabled{opacity:.4;cursor:not-allowed}
+.resume{margin-top:12px;text-align:center}
+.resume button{background:none;border:none;font-family:var(--mono);font-size:12px;color:var(--indigo);
+  text-decoration:underline;cursor:pointer}
+
+/* ---------- exam ---------- */
+.exam-grid{display:grid;grid-template-columns:minmax(0,1fr) 244px;gap:20px;align-items:start}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:26px 28px;min-height:340px;
+  display:flex;flex-direction:column}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;
+  border-bottom:1px solid var(--line);padding-bottom:14px}
+.qhead .n{font-family:var(--mono);font-size:12px;color:var(--slate);letter-spacing:.05em}
+.flagbtn{font-family:var(--mono);font-size:11px;letter-spacing:.04em;background:none;border:1px solid var(--line);
+  color:var(--slate);padding:7px 12px;border-radius:100px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.flagbtn:hover{border-color:var(--amber);color:var(--amber)}
+.flagbtn.on{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+.flagbtn svg{width:12px;height:12px}
+.qtext{font-size:17px;line-height:1.5;margin-bottom:22px}
+.qtext .fx{font-family:var(--mono);font-size:15px;background:var(--surface);padding:2px 7px;border-radius:3px;
+  display:inline-block;margin:2px 0}
+.opts{display:grid;gap:10px;margin-top:auto}
+.opt{display:flex;gap:13px;align-items:flex-start;text-align:left;width:100%;padding:14px 16px;
+  border:1.5px solid var(--line);background:var(--panel);border-radius:var(--r);cursor:pointer;
+  font-family:var(--body);font-size:15.5px;color:var(--ink);transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--indigo);background:var(--indigo-soft)}
+.opt.sel{border-color:var(--indigo);background:var(--indigo-soft)}
+.opt .k{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--slate);border:1.5px solid var(--line);
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+.opt.sel .k{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.entry{margin-top:auto}
+.entry label{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);display:block;margin-bottom:8px}
+.entry input{font-family:var(--mono);font-size:17px;padding:13px 15px;border:1.5px solid var(--line);border-radius:var(--r);
+  background:var(--panel);color:var(--ink);width:100%;max-width:320px}
+.entry input:focus{border-color:var(--indigo)}
+.entry .hint{font-size:12.5px;color:var(--slate);margin-top:8px}
+.qnav-btns{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.navb{font-family:var(--mono);font-size:13px;letter-spacing:.03em;padding:12px 22px;border-radius:var(--r);
+  border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+.navb:hover:not(:disabled){background:var(--ink);color:#fff}
+.navb.primary{background:var(--ink);color:#fff}
+.navb.primary:hover{background:var(--indigo);border-color:var(--indigo)}
+.navb:disabled{opacity:.35;cursor:not-allowed}
+
+/* navigator panel */
+.navigator{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;position:sticky;top:76px}
+.navigator h4{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.gcell{aspect-ratio:1;border:1px solid var(--line);border-radius:4px;background:var(--panel);
+  font-family:var(--mono);font-size:12px;color:var(--slate);cursor:pointer;position:relative;display:grid;place-items:center}
+.gcell:hover{border-color:var(--indigo)}
+.gcell.answered{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.gcell.current{outline:2.5px solid var(--ink);outline-offset:1px}
+.gcell.flagged::after{content:"";position:absolute;top:-1px;right:-1px;border-width:0 8px 8px 0;
+  border-style:solid;border-color:transparent var(--amber) transparent transparent;border-radius:0 4px 0 0}
+.legend{margin-top:14px;display:grid;gap:6px;font-family:var(--mono);font-size:10.5px;color:var(--slate)}
+.legend div{display:flex;align-items:center;gap:8px}
+.sw{width:13px;height:13px;border-radius:3px;border:1px solid var(--line);flex:none}
+.sw.a{background:var(--indigo);border-color:var(--indigo)}
+.sw.f{position:relative}.sw.f::after{content:"";position:absolute;top:-1px;right:-1px;border-width:0 7px 7px 0;
+  border-style:solid;border-color:transparent var(--amber) transparent transparent}
+.navtoggle{display:none}
+
+/* ---------- overlays ---------- */
+.overlay{position:fixed;inset:0;background:rgba(14,23,38,.55);z-index:80;display:grid;place-items:center;padding:20px}
+.overlay[hidden]{display:none}
+.modal{background:var(--panel);border-radius:10px;max-width:440px;width:100%;padding:26px;border:1px solid var(--line)}
+.modal.warn{border-top:4px solid var(--amber)}
+.modal h3{font-family:var(--display);font-size:20px;margin-bottom:10px;letter-spacing:-.01em}
+.modal p{font-size:14px;color:var(--slate);margin-bottom:18px}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.modal .row.stack{flex-direction:column}
+.mbtn{font-family:var(--mono);font-size:13px;padding:11px 18px;border-radius:var(--r);border:1px solid var(--ink);
+  background:var(--panel);color:var(--ink);cursor:pointer}
+.mbtn:hover{background:var(--surface)}
+.mbtn.solid{background:var(--ink);color:#fff}.mbtn.solid:hover{background:var(--indigo);border-color:var(--indigo)}
+.mbtn.danger{background:var(--crimson);color:#fff;border-color:var(--crimson)}.mbtn.danger:hover{opacity:.9}
+
+/* ---------- review-before-submit ---------- */
+.rev h2{font-family:var(--display);font-size:26px;letter-spacing:-.01em;margin-bottom:6px}
+.rev .sub{color:var(--slate);font-size:14px;margin-bottom:24px}
+.tallies{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.tally{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.tally b{font-family:var(--display);font-size:30px;display:block;line-height:1}
+.tally span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--slate)}
+.tally.warn b{color:var(--amber)}
+.jumplist{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;margin-bottom:24px}
+.jumplist .jl-h{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--slate);padding:12px 14px 8px}
+.jchips{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 14px}
+.jchip{font-family:var(--mono);font-size:12px;padding:6px 11px;border:1px solid var(--line);border-radius:100px;
+  background:var(--panel);cursor:pointer;color:var(--ink)}
+.jchip:hover{border-color:var(--indigo);color:var(--indigo)}
+.jchip.flag{border-color:var(--amber);color:var(--amber)}
+.none{font-size:13px;color:var(--slate);padding:0 14px 14px}
+.rev-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---------- results ---------- */
+.scorehero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;padding:26px 28px;margin-bottom:20px}
+.ring{position:relative;width:150px;height:150px}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .pct b{font-family:var(--display);font-size:34px;line-height:1}
+.ring .pct span{font-family:var(--mono);font-size:10px;color:var(--slate);letter-spacing:.06em}
+.verdict-big{font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:-.01em;margin-bottom:6px}
+.verdict-big.pass{color:var(--green)}.verdict-big.fail{color:var(--crimson)}
+.verdict-sub{font-size:14.5px;color:var(--slate);margin-bottom:16px;max-width:46ch}
+.meta{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--slate);
+  border-top:1px solid var(--line);padding-top:14px}
+.meta b{color:var(--ink);font-size:16px;display:block}
+.breakdown{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:20px}
+.breakdown h3{font-family:var(--display);font-size:18px;margin-bottom:4px}
+.breakdown .bd-sub{font-size:13px;color:var(--slate);margin-bottom:18px}
+.bd-row{display:grid;grid-template-columns:150px 1fr 54px;gap:14px;align-items:center;margin-bottom:11px}
+.bd-row .name{font-size:13.5px}
+.bd-track{height:9px;background:var(--surface);border-radius:100px;overflow:hidden}
+.bd-fill{height:100%;border-radius:100px;background:var(--indigo)}
+.bd-fill.weak{background:var(--amber)}
+.bd-fill.strong{background:var(--green)}
+.bd-row .frac{font-family:var(--mono);font-size:12px;color:var(--slate);text-align:right}
+.bd-row.weak .name{color:var(--amber);font-weight:600}
+.res-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+
+/* answer review */
+.review-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.review-head h3{font-family:var(--display);font-size:20px}
+.rfilter{display:flex;gap:7px}
+.rchip{font-family:var(--mono);font-size:11px;padding:6px 12px;border:1px solid var(--line);border-radius:100px;
+  background:var(--panel);cursor:pointer;color:var(--slate)}
+.rchip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ritem{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:12px}
+.ritem.correct{border-left:3px solid var(--green)}
+.ritem.incorrect{border-left:3px solid var(--crimson)}
+.ritem.blank{border-left:3px solid var(--slate)}
+.ritem .rtop{display:flex;justify-content:space-between;gap:12px;margin-bottom:9px;font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--slate)}
+.ritem .verdict-tag{font-weight:600}
+.ritem.correct .verdict-tag{color:var(--green)}
+.ritem.incorrect .verdict-tag{color:var(--crimson)}
+.ritem.blank .verdict-tag{color:var(--slate)}
+.ritem .rq{font-size:15px;margin-bottom:12px}
+.ritem .rq .fx{font-family:var(--mono);font-size:13.5px;background:var(--surface);padding:1px 6px;border-radius:3px}
+.ropts{display:grid;gap:6px;margin-bottom:10px}
+.ropt{font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);display:flex;gap:9px}
+.ropt .k{font-family:var(--mono);font-size:12px;color:var(--slate);flex:none}
+.ropt.right{background:var(--green-soft);border-color:#bfe0cd}
+.ropt.chosen-wrong{background:var(--crimson-soft);border-color:#efc9c9}
+.ropt .tick{margin-left:auto;font-family:var(--mono);font-size:11px}
+.ropt.right .tick{color:var(--green)}.ropt.chosen-wrong .tick{color:var(--crimson)}
+.rnum{font-size:14px;margin-bottom:10px}
+.rnum .yours{font-family:var(--mono)}
+.rnum .ans{font-family:var(--mono);color:var(--green);font-weight:600}
+.rexp{background:var(--surface);border-radius:var(--r);padding:11px 13px;font-size:13.5px}
+.rexp .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);display:block;margin-bottom:4px}
+
+.footnote{font-family:var(--mono);font-size:11px;color:var(--slate);text-align:center;margin-top:30px}
+
+@media(max-width:820px){
+  .exam-grid{grid-template-columns:1fr}
+  .navigator{position:static;order:-1}
+  .navtoggle{display:flex;align-items:center;gap:8px;width:100%;justify-content:space-between;
+    font-family:var(--mono);font-size:12px;background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--r);padding:11px 14px;cursor:pointer;color:var(--ink)}
+  .navigator .grid,.navigator .legend,.navigator h4{display:none}
+  .navigator.open .grid{display:grid;margin-top:14px}
+  .navigator.open .legend{display:grid}
+  .navigator.open h4{display:block}
+  .navigator{padding:0;border:none;background:none}
+  .navigator.open{padding:16px;border:1px solid var(--line);background:var(--panel);border-radius:8px}
+  .grid{grid-template-columns:repeat(8,1fr)}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .fact:nth-child(2){border-right:none}
+  .fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid var(--line)}
+  .scorehero{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .bd-row{grid-template-columns:110px 1fr 46px}
+}
+@media(max-width:520px){
+  .proctor{gap:10px;padding:0 12px}.p-title{font-size:13px}.p-prog,.integrity span{display:none}
+  .grid{grid-template-columns:repeat(6,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- proctor bar -->
+<header class="proctor" id="proctor" hidden>
+  <span class="p-title">Geometry CBE · Segment 1</span>
+  <span class="p-pill">Practice · Proctored</span>
+  <span class="p-spacer"></span>
+  <span class="timer" id="timer">60:00</span>
+  <span class="p-spacer"></span>
+  <span class="p-prog" id="prog">0 answered</span>
+  <span class="integrity" title="Leaving the exam window is recorded"><span class="dot" id="idot"></span><span id="itxt">Focused</span></span>
+  <button class="p-btn" id="toReview">Review &amp; submit</button>
+</header>
+
+<main id="app"></main>
+
+<!-- overlay host -->
+<div class="overlay" id="overlay" hidden><div id="overlay-inner"></div></div>
+
+<script>
+/* ============================ QUESTION BANK ============================ */
+const TOPIC_NAMES = ["Foundations & Constructions","Angles & Relationships","Logic & Proofs","Parallel Lines & Transversals","Transformations","Triangles & Congruence","Similarity & Dilations"];
+const QS = [
+ // 0 Foundations & Constructions
+ {t:0,q:"Which of these is an <b>undefined</b> term in geometry?",type:"mc",
+  o:["Ray","Segment","Plane","Angle"],a:2,
+  e:"The three undefined terms are point, line, and plane. Everything else (ray, segment, angle) is defined using them."},
+ {t:0,q:"A statement accepted as true <b>without proof</b> is a:",type:"mc",
+  o:["theorem","postulate","conjecture","corollary"],a:1,
+  e:"A postulate is accepted without proof. A theorem must be proven from postulates and other theorems."},
+ {t:0,q:"B is between A and C on a line. AB = 3x, BC = 2x, and AC = 25. Find x.",type:"num",accept:["5"],
+  e:"Segment Addition: AB + BC = AC &rarr; 3x + 2x = 25 &rarr; 5x = 25 &rarr; x = 5."},
+ {t:0,q:"M is the midpoint of segment AB, and AM = 7. Find AB.",type:"num",accept:["14"],
+  e:"A midpoint splits a segment into two equal halves, so AB = 2 · AM = 14."},
+ {t:0,q:"On a number line, find the distance between the points at −3 and 8.",type:"num",accept:["11"],
+  e:"Distance on a number line is |8 − (−3)| = |11| = 11."},
+ {t:0,q:"Swinging equal-radius arcs from <b>both endpoints</b> of a segment and connecting the intersections constructs the:",type:"mc",
+  o:["copy of an angle","angle bisector","perpendicular bisector of the segment","copy of the segment"],a:2,
+  e:"Equal arcs from both endpoints meet at points equidistant from each end — the line through them is the perpendicular bisector."},
+ {t:0,q:"Copying a segment with a compass and straightedge produces a segment that is ___ to the original.",type:"mc",
+  o:["parallel","perpendicular","congruent","longer"],a:2,
+  e:"A correct copy has the exact same length, so it is congruent to the original."},
+
+ // 1 Angles & Relationships
+ {t:1,q:"Two angles are <b>complementary</b>. One measures 37°. Find the other.",type:"num",accept:["53"],
+  e:"Complementary angles sum to 90°: 90 − 37 = 53°."},
+ {t:1,q:"Two angles are <b>supplementary</b>. One measures 118°. Find the other.",type:"num",accept:["62"],
+  e:"Supplementary angles sum to 180°: 180 − 118 = 62°."},
+ {t:1,q:"<b>Vertical angles</b> are always:",type:"mc",
+  o:["supplementary","complementary","congruent","right angles"],a:2,
+  e:"Vertical angles (opposite angles formed by two intersecting lines) are always congruent."},
+ {t:1,q:"The two angles in a <b>linear pair</b> are always:",type:"mc",
+  o:["congruent","complementary","supplementary","vertical"],a:2,
+  e:"A linear pair forms a straight line, so the angles are supplementary (sum to 180°)."},
+ {t:1,q:"Ray BD lies in the interior of angle ABC. m∠ABD = 25° and m∠DBC = 40°. Find m∠ABC.",type:"num",accept:["65"],
+  e:"Angle Addition: m∠ABD + m∠DBC = m∠ABC = 25 + 40 = 65°."},
+ {t:1,q:"Ray BD <b>bisects</b> angle ABC, and m∠ABC = 74°. Find m∠ABD.",type:"num",accept:["37"],
+  e:"A bisector splits the angle in half: 74 ÷ 2 = 37°."},
+ {t:1,q:"Ray BD is interior to angle ABC. m∠ABD = 2x, m∠DBC = 3x, and m∠ABC = 90°. Find x.",type:"num",accept:["18"],
+  e:"2x + 3x = 90 &rarr; 5x = 90 &rarr; x = 18."},
+
+ // 2 Logic & Proofs
+ {t:2,q:"What is the <b>converse</b> of “If it is raining, then the ground is wet”?",type:"mc",
+  o:["If the ground is wet, then it is raining.","If it is not raining, then the ground is not wet.","If the ground is not wet, then it is not raining.","It is raining and the ground is wet."],a:0,
+  e:"The converse swaps hypothesis and conclusion: if q, then p."},
+ {t:2,q:"What is the <b>contrapositive</b> of “If a shape is a triangle, then it has 3 sides”?",type:"mc",
+  o:["If a shape has 3 sides, then it is a triangle.","If a shape is not a triangle, then it does not have 3 sides.","If a shape does not have 3 sides, then it is not a triangle.","A shape is a triangle and has 3 sides."],a:2,
+  e:"The contrapositive swaps and negates: if not q, then not p. It always shares the original's truth value."},
+ {t:2,q:"Reasoning from several specific examples to a general rule is:",type:"mc",
+  o:["deductive reasoning","inductive reasoning","a counterexample","a postulate"],a:1,
+  e:"Inductive reasoning generalizes from patterns in examples. Deductive reasoning draws conclusions from accepted facts."},
+ {t:2,q:"Which property is shown: if AB = CD, then CD = AB?",type:"mc",
+  o:["Reflexive Property","Symmetric Property","Transitive Property","Substitution"],a:1,
+  e:"The Symmetric Property lets you reverse an equality."},
+ {t:2,q:"Which property is shown: AB = AB?",type:"mc",
+  o:["Reflexive Property","Symmetric Property","Transitive Property","Addition Property"],a:0,
+  e:"The Reflexive Property: any quantity equals itself."},
+ {t:2,q:"A single example that proves a statement <b>false</b> is called a:",type:"mc",
+  o:["postulate","theorem","counterexample","conjecture"],a:2,
+  e:"One counterexample is enough to disprove a general statement."},
+ {t:2,q:"For a biconditional “p if and only if q” to be true:",type:"mc",
+  o:["only p → q must be true","only q → p must be true","both p → q and q → p must be true","neither has to be true"],a:2,
+  e:"A biconditional is true only when the conditional and its converse are both true."},
+
+ // 3 Parallel Lines & Transversals
+ {t:3,q:"When two parallel lines are cut by a transversal, <b>corresponding</b> angles are:",type:"mc",
+  o:["supplementary","congruent","complementary","never equal"],a:1,
+  e:"Corresponding angles on parallel lines are congruent."},
+ {t:3,q:"On parallel lines cut by a transversal, <b>alternate interior</b> angles are:",type:"mc",
+  o:["congruent","supplementary","complementary","right angles"],a:0,
+  e:"Alternate interior angles on parallel lines are congruent."},
+ {t:3,q:"On parallel lines, <b>same-side interior</b> (co-interior) angles are:",type:"mc",
+  o:["congruent","complementary","supplementary","vertical"],a:2,
+  e:"Same-side interior angles on parallel lines are supplementary — they sum to 180°."},
+ {t:3,q:"Two parallel lines are cut by a transversal. One interior angle is 110°. Find its same-side interior partner.",type:"num",accept:["70"],
+  e:"Same-side interior angles are supplementary: 180 − 110 = 70°."},
+ {t:3,q:"Parallel lines are cut by a transversal. An angle corresponding to a 65° angle measures:",type:"num",accept:["65"],
+  e:"Corresponding angles are congruent, so it is also 65°."},
+ {t:3,q:"Lines m and n are parallel. Alternate exterior angles measure 4x and 120°. Find x.",type:"num",accept:["30"],
+  e:"Alternate exterior angles are congruent: 4x = 120 &rarr; x = 30."},
+ {t:3,q:"Two same-side interior angles on parallel lines measure 2x and 3x. Find x.",type:"num",accept:["36"],
+  e:"They are supplementary: 2x + 3x = 180 &rarr; 5x = 180 &rarr; x = 36."},
+
+ // 4 Transformations
+ {t:4,q:"Which transformation is <b>not</b> a rigid motion?",type:"mc",
+  o:["translation","reflection","rotation","dilation"],a:3,
+  e:"A dilation changes size (unless the scale factor is 1), so it is not a rigid motion."},
+ {t:4,q:"Apply the translation (x, y) &rarr; (x + 4, y − 7) to the point (−2, 5).",type:"mc",
+  o:["(2, −2)","(−6, 12)","(2, 12)","(−6, −2)"],a:0,
+  e:"(−2 + 4, 5 − 7) = (2, −2)."},
+ {t:4,q:"Reflect the point (4, −3) over the <b>x-axis</b>.",type:"mc",
+  o:["(−4, −3)","(4, 3)","(−4, 3)","(−3, 4)"],a:1,
+  e:"Over the x-axis, the y-coordinate flips: (x, y) &rarr; (x, −y) &rarr; (4, 3)."},
+ {t:4,q:"Reflect the point (4, −3) over the <b>y-axis</b>.",type:"mc",
+  o:["(−4, −3)","(4, 3)","(−4, 3)","(3, −4)"],a:0,
+  e:"Over the y-axis, the x-coordinate flips: (x, y) &rarr; (−x, y) &rarr; (−4, −3)."},
+ {t:4,q:"Rotate the point (5, 2) by <b>180°</b> about the origin.",type:"mc",
+  o:["(−2, 5)","(2, −5)","(−5, −2)","(5, −2)"],a:2,
+  e:"A 180° rotation: (x, y) &rarr; (−x, −y) &rarr; (−5, −2)."},
+ {t:4,q:"Rotate the point (3, 1) by <b>90° counterclockwise</b> about the origin.",type:"mc",
+  o:["(1, −3)","(−1, 3)","(−3, −1)","(3, −1)"],a:1,
+  e:"Rule (x, y) &rarr; (−y, x), so (3, 1) &rarr; (−1, 3)."},
+ {t:4,q:"A rigid motion preserves:",type:"mc",
+  o:["only angle measures","only distances","both distances and angle measures","neither"],a:2,
+  e:"Rigid motions (isometries) preserve distance and angle measure, so the image is congruent to the preimage."},
+
+ // 5 Triangles & Congruence
+ {t:5,q:"The three interior angles of any triangle sum to how many degrees?",type:"num",accept:["180"],
+  e:"The Triangle Angle Sum Theorem: the interior angles total 180°."},
+ {t:5,q:"A triangle has angles of 40° and 75°. Find the third angle.",type:"num",accept:["65"],
+  e:"180 − (40 + 75) = 180 − 115 = 65°."},
+ {t:5,q:"An exterior angle of a triangle has remote interior angles of 50° and 60°. Find the exterior angle.",type:"num",accept:["110"],
+  e:"The Exterior Angle Theorem: it equals the sum of the two remote interior angles, 50 + 60 = 110°."},
+ {t:5,q:"Which of these is <b>not</b> a valid triangle congruence criterion?",type:"mc",
+  o:["SSS","SAS","SSA","ASA"],a:2,
+  e:"SSA is not valid (the ambiguous case). Valid criteria are SSS, SAS, ASA, AAS, and HL."},
+ {t:5,q:"After proving two triangles congruent, you justify that their corresponding parts are congruent using:",type:"mc",
+  o:["CPCTC","SSS","the Reflexive Property","SAS"],a:0,
+  e:"CPCTC — Corresponding Parts of Congruent Triangles are Congruent."},
+ {t:5,q:"In an <b>isosceles</b> triangle, the base angles are:",type:"mc",
+  o:["complementary","congruent","supplementary","right angles"],a:1,
+  e:"The Isosceles Triangle Theorem: angles opposite the congruent sides (the base angles) are congruent."},
+ {t:5,q:"The <b>HL</b> congruence criterion can be used only for:",type:"mc",
+  o:["all triangles","right triangles","equilateral triangles","obtuse triangles"],a:1,
+  e:"HL (Hypotenuse-Leg) applies only to right triangles, which have a hypotenuse."},
+
+ // 6 Similarity & Dilations
+ {t:6,q:"Two figures are <b>similar</b> when they have:",type:"mc",
+  o:["congruent corresponding sides","proportional sides and congruent angles","equal areas","the exact same size"],a:1,
+  e:"Similar figures have congruent corresponding angles and proportional corresponding sides."},
+ {t:6,q:"Dilate the point (6, −9) by a scale factor of 1/3 about the origin.",type:"mc",
+  o:["(2, −3)","(18, −27)","(3, −6)","(2, 3)"],a:0,
+  e:"Multiply both coordinates by k: (6 · ⅓, −9 · ⅓) = (2, −3)."},
+ {t:6,q:"Dilate the point (2, 4) by a scale factor of 3 about the origin.",type:"mc",
+  o:["(6, 12)","(5, 7)","(2/3, 4/3)","(6, 4)"],a:0,
+  e:"Multiply both coordinates by 3: (6, 12)."},
+ {t:6,q:"Two triangles are similar. Corresponding sides measure 4 and 10. Another side of the small triangle is 6. Find the matching side of the large triangle.",type:"num",accept:["15"],
+  e:"Scale factor = 10/4 = 2.5, so 6 · 2.5 = 15."},
+ {t:6,q:"Which criterion proves two triangles <b>similar</b> from two pairs of congruent angles?",type:"mc",
+  o:["SSS","AA","SAS","HL"],a:1,
+  e:"AA (Angle-Angle) similarity: two congruent angle pairs guarantee similar triangles."},
+ {t:6,q:"A dilation always produces an image that is ___ to the original.",type:"mc",
+  o:["congruent","similar","perpendicular","a reflection"],a:1,
+  e:"A dilation changes size but preserves shape, so the image is similar (congruent only when the scale factor is 1)."},
+ {t:6,q:"Two similar figures have a scale factor of 3. The ratio of their perimeters is:",type:"mc",
+  o:["3 : 1","9 : 1","1 : 3","27 : 1"],a:0,
+  e:"Perimeter scales by the scale factor k = 3, so the ratio is 3 : 1. (Area would scale by k² = 9.)"},
+];
+const TOTAL = QS.length;
+const DURATION = 60*60*1000;   // 60 minutes
+const PASS = 80;               // percent to pass
+
+/* ============================ STATE ============================ */
+const KEY="geo-cbe-exam-v1";
+let S = load();
+function fresh(){ return {phase:"checkin",start:null,answers:{},flags:{},cur:0,integrity:0,submittedAt:null,usedMs:0}; }
+function load(){ try{const r=localStorage.getItem(KEY); if(r) return JSON.parse(r);}catch(e){} return fresh(); }
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
+
+const app = document.getElementById("app");
+const proctor = document.getElementById("proctor");
+
+/* ============================ HELPERS ============================ */
+function norm(s){
+  return String(s).trim().toLowerCase()
+    .replace(/[−–—]/g,"-").replace(/\s+/g,"").replace(/°/g,"")
+    .replace(/units?$/,"").replace(/ft$/,"").replace(/degrees?$/,"");
+}
+function isCorrect(i){
+  const v=S.answers[i]; if(v===undefined||v===null||v==="") return false;
+  const q=QS[i];
+  return q.type==="mc" ? v===q.a : q.accept.some(a=>norm(a)===norm(v));
+}
+function answeredCount(){ return Object.keys(S.answers).filter(i=>S.answers[i]!==undefined&&S.answers[i]!=="").length; }
+function fmt(ms){ ms=Math.max(0,ms); const s=Math.round(ms/1000); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
+function remaining(){ if(!S.start) return DURATION; return S.start+DURATION-Date.now(); }
+
+/* ============================ TIMER ============================ */
+let tick=null;
+function startTimer(){
+  stopTimer();
+  tick=setInterval(()=>{
+    const rem=remaining(); const el=document.getElementById("timer");
+    if(el){ el.textContent=fmt(rem);
+      el.classList.toggle("warn",rem<=5*60*1000&&rem>60*1000);
+      el.classList.toggle("crit",rem<=60*1000); }
+    if(rem<=0){ stopTimer(); autoSubmit(); }
+  },500);
+}
+function stopTimer(){ if(tick){clearInterval(tick);tick=null;} }
+
+/* ============================ INTEGRITY MONITOR ============================ */
+let blurLock=false;
+function onLeave(){
+  if(S.phase!=="exam"&&S.phase!=="review") return;
+  if(blurLock) return; blurLock=true; setTimeout(()=>blurLock=false,900);
+  S.integrity++; save(); paintIntegrity();
+  showModal(`
+    <div class="modal warn">
+      <h3>You left the exam window</h3>
+      <p>In a real proctored exam, switching tabs or leaving the window is recorded as a possible integrity event. This is flag <b>#${S.integrity}</b> in this attempt. Stay in the window to build real-test habits.</p>
+      <div class="row"><button class="mbtn solid" data-close>Back to exam</button></div>
+    </div>`);
+}
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) onLeave(); });
+window.addEventListener("blur",onLeave);
+function paintIntegrity(){
+  const d=document.getElementById("idot"),t=document.getElementById("itxt");
+  if(!d) return;
+  if(S.integrity>0){ d.classList.add("flag"); t.textContent=`${S.integrity} flag${S.integrity>1?"s":""}`; }
+  else { d.classList.remove("flag"); t.textContent="Focused"; }
+}
+
+/* ============================ OVERLAY ============================ */
+const overlay=document.getElementById("overlay"), oInner=document.getElementById("overlay-inner");
+function showModal(html){ oInner.innerHTML=html; overlay.hidden=false;
+  oInner.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeModal)); }
+function closeModal(){ overlay.hidden=true; oInner.innerHTML=""; }
+overlay.addEventListener("click",e=>{ if(e.target===overlay) closeModal(); });
+
+/* ============================ RENDER ROUTER ============================ */
+function render(){
+  proctor.hidden = !(S.phase==="exam"||S.phase==="review");
+  app.className = (S.phase==="exam"||S.phase==="review") ? "stage exam-pad" : "stage";
+  if(S.phase==="checkin") renderCheckin();
+  else if(S.phase==="exam") renderExam();
+  else if(S.phase==="review") renderReview();
+  else if(S.phase==="results") renderResults();
+  if(!proctor.hidden){ paintProctor(); paintIntegrity(); }
+}
+function paintProctor(){
+  document.getElementById("timer").textContent=fmt(remaining());
+  document.getElementById("prog").textContent=`${answeredCount()} / ${TOTAL} answered`;
+}
+
+/* ---------- CHECK-IN ---------- */
+function renderCheckin(){
+  stopTimer();
+  const canResume = S.start && !S.submittedAt && remaining()>0;
+  app.innerHTML=`
+  <div class="checkin">
+    <span class="eyebrow">Credit by Exam · Geometry · Segment 1</span>
+    <h1>Segment 1 exam.<br><em>Proctored conditions.</em></h1>
+    <p class="lede">A timed, no-feedback exam over the <b>Segment 1</b> half of Geometry: foundations and constructions, angle relationships, reasoning and proofs, parallel lines, transformations, triangle congruence, and similarity. One question at a time, a running clock, and a score at the end.</p>
+    <div class="facts">
+      <div class="fact"><b>${TOTAL}</b><span>Questions</span></div>
+      <div class="fact"><b>60:00</b><span>Time limit</span></div>
+      <div class="fact"><b>${PASS}%</b><span>To pass</span></div>
+      <div class="fact"><b>7</b><span>Topics</span></div>
+    </div>
+    <div class="rules">
+      <h3>Exam conditions</h3>
+      <ul>
+        <li>The clock starts when you begin and does not pause. At 0:00 the exam submits automatically.</li>
+        <li>You will not see whether an answer is right until you submit. You can change any answer and flag questions to revisit.</li>
+        <li>Use scratch paper and a calculator. Do not use notes, the study guide, or any outside help.</li>
+        <li>Leaving the exam window (switching tabs or apps) is logged, just as a proctor would flag it.</li>
+      </ul>
+    </div>
+    <p class="disclaim"><b>About the monitoring:</b> this practice exam runs entirely in your browser. Nothing is recorded, and nothing is sent anywhere — the focus light just helps you practice staying in the window. Your progress is saved locally so a refresh won't lose it.</p>
+    <label class="ack"><input type="checkbox" id="ack"><span>I understand the conditions and will take this exam without notes or outside help.</span></label>
+    <button class="begin" id="begin" disabled>Begin exam</button>
+    ${canResume?`<div class="resume"><button id="resume">Resume attempt in progress (${fmt(remaining())} left)</button></div>`:""}
+  </div>`;
+  const ack=document.getElementById("ack"), begin=document.getElementById("begin");
+  ack.addEventListener("change",()=>begin.disabled=!ack.checked);
+  begin.addEventListener("click",()=>{
+    S=fresh(); S.phase="exam"; S.start=Date.now(); save();
+    startTimer(); render();
+  });
+  const r=document.getElementById("resume");
+  if(r) r.addEventListener("click",()=>{ S.phase="exam"; save(); startTimer(); render(); });
+}
+
+/* ---------- EXAM ---------- */
+let navOpen=false;
+function renderExam(){
+  if(!tick) startTimer();
+  if(remaining()<=0){ autoSubmit(); return; }
+  const i=S.cur, q=QS[i];
+  const body = q.type==="mc"
+    ? `<div class="opts" role="radiogroup" aria-label="Answer choices">${q.o.map((o,k)=>`
+        <button class="opt ${S.answers[i]===k?"sel":""}" role="radio" aria-checked="${S.answers[i]===k}" data-k="${k}">
+          <span class="k">${"ABCD"[k]}</span><span>${o}</span></button>`).join("")}</div>`
+    : `<div class="entry">
+        <label for="ans">Your answer</label>
+        <input type="text" id="ans" inputmode="text" autocomplete="off" value="${S.answers[i]!==undefined?String(S.answers[i]).replace(/"/g,'&quot;'):""}" placeholder="Type a number or expression">
+        <p class="hint">Numbers only where asked (e.g. 15, −3, 10.6). Leave π and radicals as words if needed.</p>
+       </div>`;
+  app.innerHTML=`
+  <div class="exam-grid">
+    <section class="qcard">
+      <div class="qhead">
+        <span class="n">Question ${i+1} of ${TOTAL}</span>
+        <button class="flagbtn ${S.flags[i]?"on":""}" id="flag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4h11l-1.5 4L16 12H5"/></svg>
+          ${S.flags[i]?"Flagged":"Flag for review"}
+        </button>
+      </div>
+      <div class="qtext">${q.q}</div>
+      ${body}
+      <div class="qnav-btns">
+        <button class="navb" id="prev" ${i===0?"disabled":""}>← Previous</button>
+        ${i===TOTAL-1
+          ? `<button class="navb primary" id="toReview2">Review &amp; submit →</button>`
+          : `<button class="navb primary" id="next">Next →</button>`}
+      </div>
+    </section>
+    <aside class="navigator ${navOpen?"open":""}" id="navigator">
+      <button class="navtoggle" id="navtoggle">Question navigator <span>${answeredCount()}/${TOTAL}</span></button>
+      <h4>Questions</h4>
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <div><span class="sw a"></span> Answered</div>
+        <div><span class="sw"></span> Not answered</div>
+        <div><span class="sw f"></span> Flagged</div>
+      </div>
+    </aside>
+  </div>`;
+
+  // options
+  app.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    const k=+b.dataset.k;
+    S.answers[i] = (S.answers[i]===k) ? undefined : k;  // click again to deselect
+    if(S.answers[i]===undefined) delete S.answers[i];
+    save(); renderExam(); paintProctor();
+  }));
+  // numeric
+  const inp=document.getElementById("ans");
+  if(inp){ inp.addEventListener("input",()=>{ 
+      if(inp.value.trim()==="") delete S.answers[i]; else S.answers[i]=inp.value;
+      save(); paintProctor(); paintGrid(); });
+    inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); goNext(); }});
+  }
+  document.getElementById("flag").addEventListener("click",()=>{
+    if(S.flags[i]) delete S.flags[i]; else S.flags[i]=true; save(); renderExam();
+  });
+  document.getElementById("prev")?.addEventListener("click",()=>{ S.cur=Math.max(0,i-1); save(); renderExam(); });
+  document.getElementById("next")?.addEventListener("click",goNext);
+  document.getElementById("toReview2")?.addEventListener("click",()=>{ S.phase="review"; save(); render(); });
+  document.getElementById("navtoggle").addEventListener("click",()=>{ navOpen=!navOpen; document.getElementById("navigator").classList.toggle("open",navOpen); });
+  buildGrid();
+  paintProctor();
+}
+function goNext(){ S.cur=Math.min(TOTAL-1,S.cur+1); save(); renderExam(); }
+function buildGrid(){
+  const g=document.getElementById("grid"); if(!g) return;
+  g.innerHTML=QS.map((_,j)=>`<button class="gcell" data-j="${j}">${j+1}</button>`).join("");
+  g.querySelectorAll(".gcell").forEach(c=>c.addEventListener("click",()=>{ S.cur=+c.dataset.j; save(); renderExam(); }));
+  paintGrid();
+}
+function paintGrid(){
+  const g=document.getElementById("grid"); if(!g) return;
+  g.querySelectorAll(".gcell").forEach(c=>{
+    const j=+c.dataset.j;
+    c.classList.toggle("answered", S.answers[j]!==undefined&&S.answers[j]!=="");
+    c.classList.toggle("flagged", !!S.flags[j]);
+    c.classList.toggle("current", j===S.cur);
+  });
+}
+
+/* keyboard nav (guarded against typing) */
+document.addEventListener("keydown",e=>{
+  if(S.phase!=="exam") return;
+  const typing = document.activeElement && document.activeElement.tagName==="INPUT";
+  if(e.key==="ArrowRight" && !typing){ goNext(); }
+  else if(e.key==="ArrowLeft" && !typing){ S.cur=Math.max(0,S.cur-1); save(); renderExam(); }
+  else if(!typing && QS[S.cur].type==="mc" && /^[1-4]$/.test(e.key)){
+    const k=+e.key-1; S.answers[S.cur]= S.answers[S.cur]===k?undefined:k;
+    if(S.answers[S.cur]===undefined) delete S.answers[S.cur]; save(); renderExam(); }
+  else if(!typing && QS[S.cur].type==="mc" && /^[a-dA-D]$/.test(e.key)){
+    const k="abcd".indexOf(e.key.toLowerCase()); S.answers[S.cur]=S.answers[S.cur]===k?undefined:k;
+    if(S.answers[S.cur]===undefined) delete S.answers[S.cur]; save(); renderExam(); }
+  else if(!typing && e.key.toLowerCase()==="f"){
+    if(S.flags[S.cur]) delete S.flags[S.cur]; else S.flags[S.cur]=true; save(); renderExam(); }
+});
+
+/* ---------- REVIEW BEFORE SUBMIT ---------- */
+document.getElementById("toReview").addEventListener("click",()=>{
+  if(S.phase==="exam"){ S.phase="review"; save(); render(); }
+});
+function renderReview(){
+  const answered=answeredCount(), unanswered=TOTAL-answered;
+  const flagged=Object.keys(S.flags).map(Number).sort((a,b)=>a-b);
+  const blanks=QS.map((_,i)=>i).filter(i=>S.answers[i]===undefined||S.answers[i]==="");
+  app.innerHTML=`
+  <div class="rev">
+    <h2>Review before you submit</h2>
+    <p class="sub">The clock is still running (${fmt(remaining())} left). Jump back to anything below, or submit now to see your score.</p>
+    <div class="tallies">
+      <div class="tally"><b>${answered}</b><span>Answered</span></div>
+      <div class="tally ${unanswered?"warn":""}"><b>${unanswered}</b><span>Unanswered</span></div>
+      <div class="tally"><b>${flagged.length}</b><span>Flagged</span></div>
+    </div>
+    <div class="jumplist">
+      <div class="jl-h">Flagged for review</div>
+      ${flagged.length?`<div class="jchips">${flagged.map(i=>`<button class="jchip flag" data-j="${i}">Q${i+1}</button>`).join("")}</div>`:`<p class="none">Nothing flagged.</p>`}
+      <div class="jl-h">Unanswered</div>
+      ${blanks.length?`<div class="jchips">${blanks.map(i=>`<button class="jchip" data-j="${i}">Q${i+1}</button>`).join("")}</div>`:`<p class="none">Every question has an answer.</p>`}
+    </div>
+    <div class="rev-actions">
+      <button class="navb" id="backToExam">← Return to exam</button>
+      <button class="navb primary" id="submit">Submit exam</button>
+    </div>
+  </div>`;
+  app.querySelectorAll(".jchip").forEach(c=>c.addEventListener("click",()=>{ S.cur=+c.dataset.j; S.phase="exam"; save(); render(); }));
+  document.getElementById("backToExam").addEventListener("click",()=>{ S.phase="exam"; save(); render(); });
+  document.getElementById("submit").addEventListener("click",confirmSubmit);
+  paintProctor();
+}
+function confirmSubmit(){
+  const unanswered=TOTAL-answeredCount();
+  showModal(`
+    <div class="modal">
+      <h3>Submit your exam?</h3>
+      <p>${unanswered?`You have <b>${unanswered}</b> unanswered question${unanswered>1?"s":""}. `:""}Once you submit, answers are locked and scored. You can't return to the exam.</p>
+      <div class="row">
+        <button class="mbtn" data-close>Keep working</button>
+        <button class="mbtn solid" id="reallySubmit">Submit &amp; score</button>
+      </div>
+    </div>`);
+  document.getElementById("reallySubmit").addEventListener("click",()=>{ closeModal(); doSubmit(); });
+}
+function autoSubmit(){
+  if(S.phase==="results"||S.submittedAt) return;
+  doSubmit(true);
+}
+function doSubmit(timedOut){
+  S.usedMs = S.start ? Math.min(DURATION, Date.now()-S.start) : 0;
+  S.submittedAt=Date.now(); S.phase="results"; save(); stopTimer();
+  if(timedOut){ showModal(`<div class="modal warn"><h3>Time's up</h3><p>The 60-minute limit was reached, so the exam was submitted automatically. Here are your results.</p><div class="row"><button class="mbtn solid" data-close>See results</button></div></div>`); }
+  render();
+}
+
+/* ---------- RESULTS ---------- */
+let reviewFilter="all";
+function renderResults(){
+  proctor.hidden=true; stopTimer();
+  const correct=QS.reduce((n,_,i)=>n+(isCorrect(i)?1:0),0);
+  const pct=Math.round(correct/TOTAL*100);
+  const passed=pct>=PASS;
+  const C=2*Math.PI*66, off=C*(1-pct/100);
+  const ringColor = passed?"var(--green)":"var(--crimson)";
+  // per topic
+  const topics=TOPIC_NAMES.map((name,t)=>{
+    const idx=QS.map((q,i)=>[q,i]).filter(([q])=>q.t===t).map(([,i])=>i);
+    const c=idx.filter(isCorrect).length;
+    return {name,c,total:idx.length,pct:c/idx.length};
+  });
+  const weakest=Math.min(...topics.map(x=>x.pct));
+  const usedMin=Math.floor(S.usedMs/60000), usedSec=Math.round((S.usedMs%60000)/1000);
+
+  app.innerHTML=`
+  <div class="stage" style="padding:26px 0 0">
+    <div class="scorehero">
+      <div class="ring">
+        <svg width="150" height="150"><circle cx="75" cy="75" r="66" fill="none" stroke="var(--surface)" stroke-width="13"/>
+          <circle cx="75" cy="75" r="66" fill="none" stroke="${ringColor}" stroke-width="13" stroke-linecap="round"
+            stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg>
+        <div class="pct"><b>${pct}%</b><span>${correct} / ${TOTAL}</span></div>
+      </div>
+      <div>
+        <div class="verdict-big ${passed?"pass":"fail"}">${passed?"Passed":"Not yet"}</div>
+        <p class="verdict-sub">${passed
+          ? `You scored at or above the ${PASS}% mark this exam uses to pass. Review the misses below to lock it in.`
+          : `You needed ${PASS}% (${Math.ceil(PASS/100*TOTAL)} of ${TOTAL}) to pass this attempt. The breakdown below shows exactly where to focus before the next one.`}</p>
+        <div class="meta">
+          <div><b>${usedMin}m ${usedSec}s</b>time used</div>
+          <div><b>${TOTAL-answeredCount()}</b>left blank</div>
+          <div><b>${S.integrity}</b>focus flag${S.integrity===1?"":"s"}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="breakdown">
+      <h3>Score by topic</h3>
+      <p class="bd-sub">The shortest bar is your weakest area — study that topic first.</p>
+      ${topics.map(x=>{
+        const weak=x.pct===weakest&&x.pct<0.8;
+        const cls=weak?"weak":(x.pct>=0.8?"strong":"");
+        return `<div class="bd-row ${weak?"weak":""}">
+          <div class="name">${x.name}</div>
+          <div class="bd-track"><div class="bd-fill ${cls}" style="width:${Math.max(4,x.pct*100)}%"></div></div>
+          <div class="frac">${x.c}/${x.total}</div></div>`;
+      }).join("")}
+    </div>
+
+    <div class="res-actions">
+      <button class="navb primary" id="retake">Retake exam</button>
+      <button class="navb" id="scrollReview">Review answers ↓</button>
+    </div>
+
+    <div class="review-head">
+      <h3>Answer review</h3>
+      <div class="rfilter">
+        <button class="rchip" data-f="all" aria-pressed="true">All ${TOTAL}</button>
+        <button class="rchip" data-f="wrong" aria-pressed="false">Missed only</button>
+      </div>
+    </div>
+    <div id="reviewList"></div>
+    <p class="footnote">Geometry CBE practice exam · progress stored in this browser only</p>
+  </div>`;
+
+  document.getElementById("retake").addEventListener("click",()=>{
+    showModal(`<div class="modal"><h3>Retake the exam?</h3><p>This clears your answers and restarts the clock at 60:00.</p>
+      <div class="row"><button class="mbtn" data-close>Cancel</button><button class="mbtn danger" id="cRetake">Restart exam</button></div></div>`);
+    document.getElementById("cRetake").addEventListener("click",()=>{ closeModal(); S=fresh(); save(); render(); });
+  });
+  document.getElementById("scrollReview").addEventListener("click",()=>document.querySelector(".review-head").scrollIntoView({behavior:"smooth"}));
+  app.querySelectorAll(".rchip").forEach(c=>c.addEventListener("click",()=>{
+    reviewFilter=c.dataset.f;
+    app.querySelectorAll(".rchip").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.f===reviewFilter)));
+    paintReviewList();
+  }));
+  paintReviewList();
+}
+function paintReviewList(){
+  const host=document.getElementById("reviewList"); if(!host) return;
+  const rows=QS.map((q,i)=>[q,i]).filter(([,i])=>reviewFilter==="all"||!isCorrect(i));
+  if(!rows.length){ host.innerHTML=`<p class="none" style="padding:14px">No missed questions — nice work.</p>`; return; }
+  host.innerHTML=rows.map(([q,i])=>{
+    const ans=S.answers[i], blank=(ans===undefined||ans==="");
+    const ok=isCorrect(i);
+    const cls= blank?"blank":(ok?"correct":"incorrect");
+    const tag= blank?"Left blank":(ok?"Correct":"Incorrect");
+    let bodyHtml;
+    if(q.type==="mc"){
+      bodyHtml=`<div class="ropts">${q.o.map((o,k)=>{
+        let c="ropt"; let tick="";
+        if(k===q.a){ c+=" right"; tick=`<span class="tick">correct</span>`; }
+        if(!blank && k===ans && k!==q.a){ c+=" chosen-wrong"; tick=`<span class="tick">your answer</span>`; }
+        return `<div class="${c}"><span class="k">${"ABCD"[k]}</span><span>${o}</span>${tick}</div>`;
+      }).join("")}</div>`;
+    } else {
+      bodyHtml=`<div class="rnum">Your answer: <span class="yours">${blank?"—":String(ans)}</span> · Accepted: <span class="ans">${q.accept.join(" or ")}</span></div>`;
+    }
+    return `<div class="ritem ${cls}">
+      <div class="rtop"><span>Q${i+1} · ${TOPIC_NAMES[q.t]}</span><span class="verdict-tag">${tag}</span></div>
+      <div class="rq">${q.q}</div>
+      ${bodyHtml}
+      <div class="rexp"><span class="lbl">Why</span>${q.e}</div>
+    </div>`;
+  }).join("");
+}
+
+/* ============================ BOOT ============================ */
+(function boot(){
+  // resume logic
+  if(S.phase==="exam"){
+    if(S.submittedAt){ S.phase="results"; }
+    else if(remaining()<=0){ doSubmit(true); return; }
+    else { startTimer(); }
+  }
+  render();
+})();
+</script>
+</body>
+</html>
